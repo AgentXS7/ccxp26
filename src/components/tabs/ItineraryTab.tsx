@@ -38,6 +38,7 @@ import {
   StarSparkleIcon,
 } from '../ui/AnimeDecor';
 import { useConfirm } from '../ui/ConfirmProvider';
+import { CopyAddressButton, getCopyableAttractionAddress } from '../ui/CopyAddressButton';
 import { OnigiriSticker, StickerForCategory } from '../ui/GameStickers';
 import { UserAvatar } from '../ui/UserAvatar';
 
@@ -77,7 +78,7 @@ interface ItineraryTabProps {
 function getDayBadgeStyle(badge: DayBadgeType) {
   switch (badge) {
     case 'Dia Livre':
-      return 'bg-[#E5B869]/15 text-[#F6D794] border-[#E5B869]/35';
+      return 'bg-gold/15 text-gold-light border-gold/35';
     case 'CCXP26':
       return 'hoyo-accent-pill border';
     case 'Chegada':
@@ -150,17 +151,17 @@ export function ItineraryTab({
               textClass="text-xs"
             />
           ) : (
-            <span className="w-8 h-8 rounded-full bg-[#212847] border border-[#E5B869]/35 flex items-center justify-center text-base shrink-0">
+            <span className="w-8 h-8 rounded-full bg-chip border border-gold/35 flex items-center justify-center text-base shrink-0">
               🗳️
             </span>
           )}
           {voterName.trim() ? (
-            <p className="text-xs text-[#CBD2EC] truncate">
+            <p className="text-xs text-ink-soft truncate">
               Votando como{' '}
               <strong className="text-[#8AE5DB] font-extrabold">{voterName}</strong>
             </p>
           ) : (
-            <p className="text-xs text-[#CBD2EC]">
+            <p className="text-xs text-ink-soft">
               Clique em{' '}
               <strong className="inline-flex items-center gap-1 text-[#8AE5DB]">
                 <AnimeLikeIcon className="w-3.5 h-3.5" /> Sim
@@ -177,7 +178,7 @@ export function ItineraryTab({
         <button
           type="button"
           onClick={onOpenVoterModal}
-          className="text-xs font-bold text-[#CAD4FF] hover:text-white hoyo-accent-pill border px-3 py-1.5 rounded-xl transition shrink-0"
+          className="text-xs font-bold text-brand-pale hover:text-white hoyo-accent-pill border px-3 py-1.5 rounded-xl transition shrink-0"
         >
           {voterName.trim() ? 'Editar perfil' : 'Definir perfil'}
         </button>
@@ -218,21 +219,21 @@ export function ItineraryTab({
               onClick={() => setSelectedDate(day.date)}
               className={`shrink-0 px-3.5 py-2.5 rounded-2xl border text-left transition min-w-[92px] ${
                 isSelected
-                  ? 'hoyo-accent-btn border-[#E5B869]/60 shadow-lg'
-                  : 'hoyo-card text-[#CBD2EC] hover:border-[#E5B869]/35'
+                  ? 'hoyo-accent-btn border-gold/60 shadow-lg'
+                  : 'hoyo-card text-ink-soft hover:border-gold/35'
               }`}
             >
               <div className="flex items-center justify-between gap-1">
                 <span
                   className={`block text-[11px] font-bold uppercase ${
-                    isSelected ? 'text-white/90' : 'text-[#8F97B8]'
+                    isSelected ? 'text-white/90' : 'text-ink-muted'
                   }`}
                 >
                   {day.weekday}
                 </span>
                 <span
                   className={`text-[9px] font-extrabold uppercase tracking-wider ${
-                    isSelected ? 'text-[#FFE29A]' : 'text-[#E5B869]/70'
+                    isSelected ? 'text-gold-light' : 'text-gold/70'
                   }`}
                 >
                   D{idx + 1}
@@ -244,10 +245,10 @@ export function ItineraryTab({
                   isSelected
                     ? 'bg-black/25 text-white'
                     : day.badge === 'Dia Livre'
-                    ? 'bg-[#E5B869]/15 text-[#F6D794]'
+                    ? 'bg-gold/15 text-gold-light'
                     : day.badge === 'CCXP26'
-                    ? 'bg-[#657EF8]/18 text-[#B8C5FF]'
-                    : 'bg-[#1F2644] text-[#9BA3C2]'
+                    ? 'bg-brand/18 text-brand-pale'
+                    : 'bg-raised text-ink-muted'
                 }`}
               >
                 {day.badge === 'Roteiro em Grupo' ? 'Grupo' : day.badge}
@@ -274,8 +275,8 @@ export function ItineraryTab({
         />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#222A4A] text-white px-2.5 py-1 rounded-lg border border-[#8596D6]/20">
-              <StarSparkleIcon className="w-3 h-3 text-[#E5B869]" />
+            <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-chip text-white px-2.5 py-1 rounded-lg border border-tint/20">
+              <StarSparkleIcon className="w-3 h-3 text-gold" />
               {currentDay.shortLabel} ({currentDay.weekday})
             </span>
             <span
@@ -286,27 +287,27 @@ export function ItineraryTab({
               {currentDay.badge}
             </span>
           </div>
-          <span className="text-xs text-[#9BA3C2] flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-[#E5B869] shrink-0" />
+          <span className="text-xs text-ink-muted flex items-center gap-1">
+            <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
             <span>{currentDay.regionFocus}</span>
           </span>
         </div>
 
         <h2 className="text-lg sm:text-2xl font-extrabold text-white">{currentDay.title}</h2>
-        <p className="text-xs sm:text-sm text-[#CBD2EC] leading-relaxed">{currentDay.summary}</p>
+        <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">{currentDay.summary}</p>
 
         {/* Alerta Inteligente do Dia */}
         {currentDay.smartAlert && (
           <div
             className={`rounded-2xl p-3.5 border flex items-start gap-3 ${
               currentDay.smartAlert.type === 'warning'
-                ? 'bg-[#E5B869]/10 border-[#E5B869]/35 text-[#FCE6B4]'
+                ? 'bg-gold/10 border-gold/35 text-gold-pale'
                 : currentDay.smartAlert.type === 'timeline'
-                ? 'bg-[#657EF8]/12 border-[#657EF8]/35 text-[#D2DCFF]'
-                : 'bg-[#1D2442]/80 border-[#8596D6]/25 text-[#CBD2EC]'
+                ? 'bg-brand/12 border-brand/35 text-brand-pale'
+                : 'bg-raised/80 border-tint/25 text-ink-soft'
             }`}
           >
-            <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-[#E5B869]" />
+            <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-gold" />
             <div className="text-xs space-y-1">
               <p className="font-bold">{currentDay.smartAlert.title}</p>
               <p className="opacity-90 leading-relaxed">
@@ -328,8 +329,8 @@ export function ItineraryTab({
                 onClick={() => setShiftFilter(shift)}
                 className={`text-xs font-semibold px-3 py-1.5 rounded-xl transition ${
                   shiftFilter === shift
-                    ? 'bg-[#EEF1FA] text-[#0C0F1D]'
-                    : 'hoyo-card-inner text-[#9BA3C2] hover:text-white'
+                    ? 'bg-ink text-canvas'
+                    : 'hoyo-card-inner text-ink-muted hover:text-white'
                 }`}
               >
                 {shift}
@@ -344,8 +345,8 @@ export function ItineraryTab({
                 onClick={() => setShowHiddenDrawer((v) => !v)}
                 className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition ${
                   showHiddenDrawer
-                    ? 'bg-[#657EF8]/25 border-[#657EF8]/60 text-white'
-                    : 'bg-[#1C223B] border-[#8596D6]/30 text-[#CAD4FF] hover:text-white'
+                    ? 'bg-brand/25 border-brand/60 text-white'
+                    : 'bg-elevated border-tint/30 text-brand-pale hover:text-white'
                 }`}
               >
                 <EyeOff className="w-3 h-3" />
@@ -366,15 +367,15 @@ export function ItineraryTab({
 
       {/* Painel recolhível de paradas ocultadas no meu roteiro */}
       {showHiddenDrawer && hiddenOfficialStops.length > 0 && (
-        <div className="rounded-2xl hoyo-card p-3.5 sm:p-4 space-y-2.5 border-[#8596D6]/30">
+        <div className="rounded-2xl hoyo-card p-3.5 sm:p-4 space-y-2.5 border-tint/30">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold text-[#CBD2EC]">
+            <span className="text-xs font-bold text-ink-soft">
               Paradas do grupo ocultas só no seu roteiro ({hiddenOfficialStops.length})
             </span>
             <button
               type="button"
               onClick={onRestoreOfficialStops}
-              className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#212847] border border-[#8596D6]/35 text-[#CAD4FF] hover:text-white transition"
+              className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-chip border border-tint/35 text-brand-pale hover:text-white transition"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Restaurar todas</span>
@@ -388,7 +389,7 @@ export function ItineraryTab({
                 className="rounded-xl hoyo-card-inner px-3 py-2 flex items-center justify-between gap-2"
               >
                 <div className="min-w-0">
-                  <span className="text-[11px] font-bold text-[#8CA0FF] mr-2">
+                  <span className="text-[11px] font-bold text-brand-light mr-2">
                     {hStop.timeLabel}
                   </span>
                   <span className="text-xs font-semibold text-white truncate">
@@ -412,7 +413,7 @@ export function ItineraryTab({
       {/* Cards das Paradas do Dia */}
       <div className="space-y-3">
         {dayStops.length === 0 ? (
-          <div className="rounded-2xl hoyo-card p-6 text-center text-sm text-[#9BA3C2] space-y-2">
+          <div className="rounded-2xl hoyo-card p-6 text-center text-sm text-ink-muted space-y-2">
             <OnigiriSticker className="w-12 h-12 mx-auto animate-sticker-float" />
             <p>Nenhuma atividade neste turno. Adicione lugares do Explorar ou aproveite o tempo livre!</p>
           </div>
@@ -450,22 +451,22 @@ export function ItineraryTab({
                 <div
                   onClick={() => linkedAttr && onSelectAttraction(linkedAttr)}
                   className={`rounded-2xl hoyo-card overflow-hidden transition ${
-                    linkedAttr ? 'cursor-pointer hover:border-[#E5B869]/50' : ''
+                    linkedAttr ? 'cursor-pointer hover:border-gold/50' : ''
                   } ${
                     cardConflicts.length > 0
                       ? 'border-[#EC6B6B]/55'
                       : sharedInvite
                       ? 'border-[#47C5B8]/45'
                       : stop.isPersonal
-                      ? 'border-[#657EF8]/45'
+                      ? 'border-brand/45'
                       : stop.isMandatory
-                      ? 'border-[#E5B869]/30'
+                      ? 'border-gold/30'
                       : ''
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row">
                     {linkedAttr && !compactCards && (
-                      <div className="sm:w-44 h-36 sm:h-auto shrink-0 relative bg-[#0C0F1D]">
+                      <div className="sm:w-44 h-36 sm:h-auto shrink-0 relative bg-canvas">
                         <img
                           src={linkedAttr.imageUrl}
                           alt={linkedAttr.name}
@@ -473,7 +474,7 @@ export function ItineraryTab({
                           loading="lazy"
                           className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0F1D]/75 via-transparent to-transparent sm:hidden" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-canvas/75 via-transparent to-transparent sm:hidden" />
                       </div>
                     )}
 
@@ -483,8 +484,8 @@ export function ItineraryTab({
                           <span className="text-[11px] font-bold uppercase tracking-wider hoyo-accent-pill border px-2.5 py-0.5 rounded-md">
                             {stop.shift}
                           </span>
-                          <span className="text-xs font-bold text-[#CBD2EC] flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5 text-[#E5B869]" />
+                          <span className="text-xs font-bold text-ink-soft flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5 text-gold" />
                             {stop.timeLabel}
                           </span>
                         </div>
@@ -521,10 +522,10 @@ export function ItineraryTab({
                                 key={tag}
                                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                   tag.includes('Obrigatório') || tag.includes('Reserva')
-                                    ? 'bg-[#E5B869]/15 text-[#F6D794] border border-[#E5B869]/35'
+                                    ? 'bg-gold/15 text-gold-light border border-gold/35'
                                     : tag.includes('Grátis') || tag.includes('Mais barato')
                                     ? 'bg-[#47C5B8]/15 text-[#8AE5DB] border border-[#47C5B8]/35'
-                                    : 'bg-[#212847] text-[#CBD2EC]'
+                                    : 'bg-chip text-ink-soft'
                                 }`}
                               >
                                 {tag}
@@ -539,9 +540,14 @@ export function ItineraryTab({
                             {stop.title}
                           </h3>
                           {stop.subtitle && (
-                            <p className="text-xs font-medium text-[#A3B4FF] mt-0.5">
-                              {stop.subtitle}
-                            </p>
+                            <div className="flex items-center gap-1.5 mt-0.5 min-w-0">
+                              <p className="text-xs font-medium text-brand-light truncate">
+                                {stop.subtitle}
+                              </p>
+                              {!linkedAttr && (stop.isPersonal || Boolean(sharedInvite)) && (
+                                <CopyAddressButton address={stop.subtitle} />
+                              )}
+                            </div>
                           )}
                         </div>
 
@@ -565,7 +571,7 @@ export function ItineraryTab({
                                 type="button"
                                 onClick={() => onHideOfficialStop(stop.id)}
                                 title="Ocultar só do meu roteiro (não altera o grupo)"
-                                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-1.5 rounded-xl bg-[#212847] border border-[#8596D6]/20 text-[#9BA3C2] hover:text-white transition"
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-1.5 rounded-xl bg-chip border border-tint/20 text-ink-muted hover:text-white transition"
                               >
                                 <EyeOff className="w-3.5 h-3.5" />
                                 <span className="hidden sm:inline">Ocultar</span>
@@ -576,7 +582,7 @@ export function ItineraryTab({
                             <button
                               type="button"
                               onClick={() => onSelectAttraction(linkedAttr)}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#CBD2EC] bg-[#212847] px-2.5 py-1.5 rounded-xl border border-[#8596D6]/20"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-ink-soft bg-chip px-2.5 py-1.5 rounded-xl border border-tint/20"
                             >
                               Ficha <ChevronRight className="w-3.5 h-3.5" />
                             </button>
@@ -584,7 +590,7 @@ export function ItineraryTab({
                         </div>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-[#CBD2EC] mt-2.5 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-ink-soft mt-2.5 leading-relaxed">
                         {stop.details}
                       </p>
 
@@ -621,7 +627,7 @@ export function ItineraryTab({
                           className="mt-3.5 rounded-2xl hoyo-card-inner p-3 space-y-2"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                            <span className="font-semibold text-[#CBD2EC] flex items-center gap-1.5">
+                            <span className="font-semibold text-ink-soft flex items-center gap-1.5">
                               <Users className="w-3.5 h-3.5 text-[#8AE5DB]" />
                               Quem vai nesse rolê:
                             </span>
@@ -678,7 +684,7 @@ export function ItineraryTab({
                                       ? 'bg-[#47C5B8]/15 border-[#47C5B8]/35 text-[#BFF4ED]'
                                       : status === 'declined'
                                       ? 'bg-[#EC6B6B]/15 border-[#EC6B6B]/30 text-[#FFD0D0]'
-                                      : 'bg-[#171C33] border-[#8596D6]/25 text-[#9BA3C2]'
+                                      : 'bg-surface-2 border-tint/25 text-ink-muted'
                                   }`}
                                 >
                                   <UserAvatar
@@ -705,7 +711,7 @@ export function ItineraryTab({
                           onClick={(e) => e.stopPropagation()}
                           className="mt-3.5 rounded-2xl hoyo-card-inner p-3 space-y-2.5"
                         >
-                          <div className="flex items-center justify-between text-[11px] text-[#9BA3C2]">
+                          <div className="flex items-center justify-between text-[11px] text-ink-muted">
                             <span className="font-semibold">Você topa essa parada?</span>
                             <span>
                               {totalVotes === 0
@@ -721,7 +727,7 @@ export function ItineraryTab({
                               className={`relative overflow-hidden rounded-xl border px-3 py-2.5 text-left transition min-h-[42px] ${
                                 myVote?.choice === 'yes'
                                   ? 'border-[#47C5B8] bg-[#47C5B8]/18 text-[#BFF4ED]'
-                                  : 'border-[#8596D6]/20 bg-[#171C33]/90 text-[#E5E9F8] hover:border-[#47C5B8]/50'
+                                  : 'border-tint/20 bg-surface-2/90 text-ink hover:border-[#47C5B8]/50'
                               }`}
                             >
                               <div
@@ -742,7 +748,7 @@ export function ItineraryTab({
                               className={`relative overflow-hidden rounded-xl border px-3 py-2.5 text-left transition min-h-[42px] ${
                                 myVote?.choice === 'no'
                                   ? 'border-[#EC6B6B] bg-[#EC6B6B]/18 text-[#FFD0D0]'
-                                  : 'border-[#8596D6]/20 bg-[#171C33]/90 text-[#E5E9F8] hover:border-[#EC6B6B]/50'
+                                  : 'border-tint/20 bg-surface-2/90 text-ink hover:border-[#EC6B6B]/50'
                               }`}
                             >
                               <div
@@ -805,16 +811,22 @@ export function ItineraryTab({
                       )}
 
                       {linkedAttr && (
-                        <div className="mt-3 pt-3 border-t border-[#8596D6]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9BA3C2]">
-                          <span className="truncate max-w-full sm:max-w-md">{linkedAttr.address}</span>
+                        <div className="mt-3 pt-3 border-t border-tint/15 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+                          <span className="flex items-center gap-1.5 min-w-0 max-w-full sm:max-w-md">
+                            <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
+                            <span className="truncate">{linkedAttr.address}</span>
+                            <CopyAddressButton
+                              address={getCopyableAttractionAddress(linkedAttr)}
+                            />
+                          </span>
                           <div className="flex items-center gap-3">
                             {linkedAttr.rating && (
-                              <span className="inline-flex items-center gap-1 text-[#F6D794] font-semibold">
-                                <Star className="w-3.5 h-3.5 fill-[#E5B869] text-[#E5B869]" />
+                              <span className="inline-flex items-center gap-1 text-gold-light font-semibold">
+                                <Star className="w-3.5 h-3.5 fill-gold text-gold" />
                                 {linkedAttr.rating.toFixed(1)}
                               </span>
                             )}
-                            <span className="text-[#8CA0FF] font-semibold">
+                            <span className="text-brand-light font-semibold">
                               Ver horários &amp; Maps →
                             </span>
                           </div>

@@ -264,7 +264,7 @@ export function CostsTab({
   const renderExtraItemRow = (extra: PersonalExtraItem) => (
     <div
       key={extra.id}
-      className={`flex items-start justify-between gap-3 rounded-2xl hoyo-card-inner border-[#E5B869]/20 p-3.5 transition ${
+      className={`flex items-start justify-between gap-3 rounded-2xl hoyo-card-inner border-gold/20 p-3.5 transition ${
         !extra.included ? 'opacity-55' : ''
       }`}
     >
@@ -284,7 +284,7 @@ export function CostsTab({
             </span>
           </div>
           {extra.notes && (
-            <span className="text-[11px] text-[#9BA3C2] mt-0.5 block">{extra.notes}</span>
+            <span className="text-[11px] text-ink-muted mt-0.5 block">{extra.notes}</span>
           )}
         </div>
       </div>
@@ -297,14 +297,14 @@ export function CostsTab({
             className={`text-[10px] font-bold px-2 py-1 rounded-lg border transition ${
               extra.paid
                 ? 'bg-[#47C5B8]/20 border-[#47C5B8]/45 text-[#8AE5DB]'
-                : 'bg-[#171C33] border-[#8596D6]/20 text-[#9BA3C2] hover:text-white'
+                : 'bg-surface-2 border-tint/20 text-ink-muted hover:text-white'
             }`}
           >
             {extra.paid ? '✓ Pago' : 'Pagar?'}
           </button>
         )}
 
-        <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#1F2644] text-white">
+        <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-raised text-white">
           {formatBRL(extra.amount)}
         </span>
 
@@ -313,7 +313,7 @@ export function CostsTab({
           onClick={() => removeExtra(extra.id)}
           aria-label={`Remover ${extra.name}`}
           title="Remover custo extra"
-          className="p-1.5 rounded-lg text-[#9BA3C2] hover:text-[#FFB5B5] hover:bg-[#EC6B6B]/15 transition"
+          className="p-1.5 rounded-lg text-ink-muted hover:text-[#FFB5B5] hover:bg-[#EC6B6B]/15 transition"
         >
           <Trash2 className="w-3.5 h-3.5" />
         </button>
@@ -336,7 +336,7 @@ export function CostsTab({
     return (
       <div
         key={item.id}
-        className={`flex flex-col sm:flex-row sm:items-start justify-between gap-3 rounded-2xl hoyo-card-inner p-3.5 hover:border-[#E5B869]/35 transition ${
+        className={`flex flex-col sm:flex-row sm:items-start justify-between gap-3 rounded-2xl hoyo-card-inner p-3.5 hover:border-gold/35 transition ${
           !isIncluded ? 'opacity-55' : ''
         }`}
       >
@@ -351,7 +351,7 @@ export function CostsTab({
             <span className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs sm:text-sm font-bold text-white">{item.name}</span>
               {item.isOptional && (
-                <span className="text-[10px] font-bold bg-[#212847] text-[#CBD2EC] px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold bg-chip text-ink-soft px-2 py-0.5 rounded">
                   Opcional
                 </span>
               )}
@@ -361,7 +361,7 @@ export function CostsTab({
                 </span>
               )}
             </span>
-            <span className="text-[11px] text-[#9BA3C2] mt-0.5 block">{item.subtitle}</span>
+            <span className="text-[11px] text-ink-muted mt-0.5 block">{item.subtitle}</span>
           </span>
         </label>
 
@@ -373,7 +373,7 @@ export function CostsTab({
               className={`text-[10px] font-bold px-2 py-1 rounded-lg border transition ${
                 isPaid
                   ? 'bg-[#47C5B8]/20 border-[#47C5B8]/45 text-[#8AE5DB]'
-                  : 'bg-[#171C33] border-[#8596D6]/20 text-[#9BA3C2] hover:text-white'
+                  : 'bg-surface-2 border-tint/20 text-ink-muted hover:text-white'
               }`}
             >
               {isPaid ? '✓ Pago' : 'Pago?'}
@@ -394,7 +394,7 @@ export function CostsTab({
                   if (e.key === 'Escape') setEditingItemId(null);
                 }}
                 placeholder="R$"
-                className="w-24 bg-[#14192D] border border-[#657EF8] rounded-lg px-2 py-1 text-xs text-white"
+                className="w-24 bg-surface border border-brand rounded-lg px-2 py-1 text-xs text-white"
               />
               <button
                 type="button"
@@ -408,7 +408,7 @@ export function CostsTab({
                 <button
                   type="button"
                   onClick={() => resetAmountOverride(item.id)}
-                  className="p-1.5 rounded-lg bg-[#212847] text-[#CBD2EC]"
+                  className="p-1.5 rounded-lg bg-chip text-ink-soft"
                   title="Voltar ao padrão do grupo"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -420,12 +420,12 @@ export function CostsTab({
               type="button"
               onClick={() => startEditingAmount(item.id, effectiveAmount)}
               title="Toque para personalizar o seu valor (não altera o grupo)"
-              className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-transparent hover:border-[#E5B869]/50 transition ${
+              className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-transparent hover:border-gold/50 transition ${
                 effectiveAmount === null
-                  ? 'bg-[#E5B869]/15 text-[#F6D794]'
+                  ? 'bg-gold/15 text-gold-light'
                   : effectiveAmount === 0
                   ? 'bg-[#47C5B8]/15 text-[#8AE5DB]'
-                  : 'bg-[#1F2644] text-white'
+                  : 'bg-raised text-white'
               }`}
             >
               <span>
@@ -446,9 +446,9 @@ export function CostsTab({
   return (
     <div className="space-y-5">
       {!canEdit && (
-        <div className="rounded-2xl bg-[#E5B869]/12 border border-[#E5B869]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#FCE7BE]">
+        <div className="rounded-2xl bg-gold/12 border border-gold/40 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-gold-pale">
           <span className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-[#E5B869] shrink-0" />
+            <Lock className="w-4 h-4 text-gold shrink-0" />
             <span>
               Modo somente leitura — selecione seu perfil do grupo no topo para personalizar ou adicionar custos.
             </span>
@@ -469,7 +469,7 @@ export function CostsTab({
 
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E5B869]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold">
               <Wallet className="w-3.5 h-3.5" />
               Seu Controle de Gastos Pessoal
             </span>
@@ -477,7 +477,7 @@ export function CostsTab({
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
                 {formatBRL(financialSummary.grandTotal)}
               </h2>
-              <span className="text-xs text-[#9BA3C2]">
+              <span className="text-xs text-ink-muted">
                 estimado pra você
                 {financialSummary.totalPendingItems > 0
                   ? ` (+ ${financialSummary.totalPendingItems} a confirmar)`
@@ -494,7 +494,7 @@ export function CostsTab({
                 </span>
               )}
               {financialSummary.paidTotal > 0 && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#1C223B] border border-[#8596D6]/25 text-[#CBD2EC]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-elevated border border-tint/25 text-ink-soft">
                   Falta: {formatBRL(remainingToPay)}
                 </span>
               )}
@@ -532,7 +532,7 @@ export function CostsTab({
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="hoyo-card-inner rounded-2xl p-1 flex items-center gap-1">
-                <span className="text-[11px] text-[#9BA3C2] px-2 font-semibold">Uber ÷</span>
+                <span className="text-[11px] text-ink-muted px-2 font-semibold">Uber ÷</span>
                 {[1, 2, 3, 4].map((num) => (
                   <button
                     key={num}
@@ -541,7 +541,7 @@ export function CostsTab({
                     className={`w-7 h-7 rounded-xl text-xs font-extrabold transition ${
                       peoplePerCar === num
                         ? 'hoyo-accent-btn shadow'
-                        : 'text-[#9BA3C2] hover:text-white'
+                        : 'text-ink-muted hover:text-white'
                     }`}
                   >
                     {num}
@@ -554,8 +554,8 @@ export function CostsTab({
                 onClick={() => setUseSurgePricing((v) => !v)}
                 className={`text-xs font-bold px-3 py-2 rounded-2xl border transition ${
                   useSurgePricing
-                    ? 'bg-[#E5B869]/18 border-[#E5B869]/45 text-[#F6D794]'
-                    : 'hoyo-card-inner text-[#CBD2EC]'
+                    ? 'bg-gold/18 border-gold/45 text-gold-light'
+                    : 'hoyo-card-inner text-ink-soft'
                 }`}
               >
                 {useSurgePricing ? 'Uber: 1,5x' : 'Uber: Média'}
@@ -568,14 +568,14 @@ export function CostsTab({
         {showAddForm && (
           <form
             onSubmit={handleAddExtra}
-            className="rounded-2xl hoyo-card-inner border-[#E5B869]/35 p-4 space-y-3 animate-fade-in"
+            className="rounded-2xl hoyo-card-inner border-gold/35 p-4 space-y-3 animate-fade-in"
           >
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-xs sm:text-sm font-extrabold text-white">
                   Novo Custo Extra (só no seu celular)
                 </h3>
-                <p className="text-[11px] text-[#9BA3C2]">
+                <p className="text-[11px] text-ink-muted">
                   Não altera a planilha oficial do grupo — ideal para compras, lembranças, passagem ou lanches seus.
                 </p>
               </div>
@@ -588,10 +588,10 @@ export function CostsTab({
                 value={extraName}
                 onChange={(e) => setExtraName(e.target.value)}
                 placeholder="Ex: Funko CCXP, Passagem aérea, Biscoitos..."
-                className="sm:col-span-2 bg-[#14192D] border border-[#8596D6]/25 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                className="sm:col-span-2 bg-surface border border-tint/25 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand"
               />
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#9BA3C2]">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-muted">
                   R$
                 </span>
                 <input
@@ -602,7 +602,7 @@ export function CostsTab({
                   value={extraAmount}
                   onChange={(e) => setExtraAmount(e.target.value)}
                   placeholder="0,00"
-                  className="w-full bg-[#14192D] border border-[#8596D6]/25 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                  className="w-full bg-surface border border-tint/25 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand"
                 />
               </div>
             </div>
@@ -611,10 +611,10 @@ export function CostsTab({
               <select
                 value={extraCategory}
                 onChange={(e) => setExtraCategory(e.target.value as PersonalExpenseCategory)}
-                className="bg-[#14192D] border border-[#8596D6]/25 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                className="bg-surface border border-tint/25 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand"
               >
                 {EXTRA_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat} className="bg-[#14192D]">
+                  <option key={cat} value={cat} className="bg-surface">
                     {cat}
                   </option>
                 ))}
@@ -624,12 +624,12 @@ export function CostsTab({
                 value={extraNotes}
                 onChange={(e) => setExtraNotes(e.target.value)}
                 placeholder="Observação opcional (ex: Pix, cartão 2x...)"
-                className="sm:col-span-2 bg-[#14192D] border border-[#8596D6]/25 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                className="sm:col-span-2 bg-surface border border-tint/25 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand"
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <label className="inline-flex items-center gap-2 text-xs text-[#CBD2EC] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-ink-soft cursor-pointer">
                 <input
                   type="checkbox"
                   checked={extraPaid}
@@ -667,12 +667,12 @@ export function CostsTab({
             ).length;
             return (
               <div key={cat} className="rounded-2xl hoyo-card-inner p-3 space-y-1">
-                <span className="text-[11px] font-semibold text-[#9BA3C2] block">{cat}</span>
+                <span className="text-[11px] font-semibold text-ink-muted block">{cat}</span>
                 <strong className="text-sm sm:text-base font-extrabold text-white block">
                   {formatBRL(data.documentedTotal)}
                 </strong>
                 {data.pendingCount > 0 && (
-                  <span className="text-[10px] text-[#E5B869] block">
+                  <span className="text-[10px] text-gold block">
                     + {data.pendingCount} a confirmar
                   </span>
                 )}
@@ -685,14 +685,14 @@ export function CostsTab({
             );
           })}
 
-          <div className="rounded-2xl hoyo-card-inner border-[#E5B869]/25 p-3 space-y-1">
-            <span className="text-[11px] font-semibold text-[#F6D794] block">
+          <div className="rounded-2xl hoyo-card-inner border-gold/25 p-3 space-y-1">
+            <span className="text-[11px] font-semibold text-gold-light block">
               Compras &amp; Extras
             </span>
             <strong className="text-sm sm:text-base font-extrabold text-white block">
               {formatBRL(financialSummary.shoppingExtrasTotal)}
             </strong>
-            <span className="text-[10px] text-[#9BA3C2] block">
+            <span className="text-[10px] text-ink-muted block">
               {shoppingExtras.length}{' '}
               {shoppingExtras.length === 1 ? 'item seu' : 'itens seus'}
             </span>
@@ -700,16 +700,16 @@ export function CostsTab({
         </div>
 
         {/* Barra de aviso + restaurar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#9BA3C2] border-t border-[#8596D6]/15">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-ink-muted border-t border-tint/15">
           <span>
             💡 Toque no valor de qualquer item (inclusive Uber ou “A confirmar”) para colocar o{' '}
-            <strong className="text-[#CBD2EC]">seu valor real</strong> — fica salvo no seu perfil sem mudar a base do grupo.
+            <strong className="text-ink-soft">seu valor real</strong> — fica salvo no seu perfil sem mudar a base do grupo.
           </span>
           {hasPersonalCustomizations && (
             <button
               type="button"
               onClick={handleResetPersonalOverrides}
-              className="inline-flex items-center gap-1 font-bold text-[#8CA0FF] hover:text-white shrink-0"
+              className="inline-flex items-center gap-1 font-bold text-brand-light hover:text-white shrink-0"
             >
               <RotateCcw className="w-3 h-3" />
               Restaurar padrão do grupo
@@ -722,7 +722,7 @@ export function CostsTab({
       <div className="rounded-3xl hoyo-card p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <Car className="w-4 h-4 text-[#E5B869]" />
+            <Car className="w-4 h-4 text-gold" />
             Transporte &amp; Deslocamentos (Uber ÷ {peoplePerCar} pessoas)
           </h3>
           <span className="text-xs font-bold text-[#8AE5DB] shrink-0">
@@ -751,7 +751,7 @@ export function CostsTab({
             return (
               <div
                 key={leg.id}
-                className={`flex flex-col sm:flex-row sm:items-start justify-between gap-3 rounded-2xl hoyo-card-inner p-3.5 hover:border-[#E5B869]/35 transition ${
+                className={`flex flex-col sm:flex-row sm:items-start justify-between gap-3 rounded-2xl hoyo-card-inner p-3.5 hover:border-gold/35 transition ${
                   !isIncluded ? 'opacity-55' : ''
                 }`}
               >
@@ -764,7 +764,7 @@ export function CostsTab({
                   />
                   <span className="space-y-0.5 block">
                     <span className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] font-bold text-[#8CA0FF]">
+                      <span className="text-[11px] font-bold text-brand-light">
                         {leg.dayLabel} • {leg.tripsCount} trecho(s)
                       </span>
                       {hasOverride && (
@@ -792,7 +792,7 @@ export function CostsTab({
                       className={`text-[10px] font-bold px-2 py-1 rounded-lg border transition ${
                         isPaid
                           ? 'bg-[#47C5B8]/20 border-[#47C5B8]/45 text-[#8AE5DB]'
-                          : 'bg-[#171C33] border-[#8596D6]/20 text-[#9BA3C2] hover:text-white'
+                          : 'bg-surface-2 border-tint/20 text-ink-muted hover:text-white'
                       }`}
                     >
                       {isPaid ? '✓ Pago' : 'Pago?'}
@@ -813,7 +813,7 @@ export function CostsTab({
                           if (e.key === 'Escape') setEditingItemId(null);
                         }}
                         placeholder="R$"
-                        className="w-24 bg-[#14192D] border border-[#657EF8] rounded-lg px-2 py-1 text-xs text-white"
+                        className="w-24 bg-surface border border-brand rounded-lg px-2 py-1 text-xs text-white"
                       />
                       <button
                         type="button"
@@ -827,7 +827,7 @@ export function CostsTab({
                         <button
                           type="button"
                           onClick={() => resetAmountOverride(leg.id)}
-                          className="p-1.5 rounded-lg bg-[#212847] text-[#CBD2EC]"
+                          className="p-1.5 rounded-lg bg-chip text-ink-soft"
                           title="Voltar ao padrão do grupo"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
@@ -842,12 +842,12 @@ export function CostsTab({
                           startEditingAmount(leg.id, Number(effectivePerPerson.toFixed(2)))
                         }
                         title="Toque para personalizar sua parte neste trecho (não altera o grupo)"
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg bg-[#1F2644] text-white border border-transparent hover:border-[#E5B869]/50 transition"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg bg-raised text-white border border-transparent hover:border-gold/50 transition"
                       >
                         <span>{formatBRL(effectivePerPerson)}</span>
                         <Pencil className="w-3 h-3 opacity-60" />
                       </button>
-                      <span className="text-[10px] text-[#9BA3C2] block mt-0.5">
+                      <span className="text-[10px] text-ink-muted block mt-0.5">
                         {hasOverride
                           ? `Base grupo: ${formatBRL(defaultPerPerson)}`
                           : `${formatBRL(unitFare)}/carro`}
@@ -861,8 +861,8 @@ export function CostsTab({
         </div>
 
         {transportBudgetItems.length > 0 && (
-          <div className="pt-3 mt-3 border-t border-[#8596D6]/15 space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#8CA0FF]">
+          <div className="pt-3 mt-3 border-t border-tint/15 space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-brand-light">
               Outros gastos de Transporte (Base do Grupo)
             </p>
             <div className="space-y-2">{transportBudgetItems.map(renderBudgetItemRow)}</div>
@@ -870,8 +870,8 @@ export function CostsTab({
         )}
 
         {transportExtras.length > 0 && (
-          <div className="pt-3 mt-3 border-t border-[#8596D6]/15 space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#E5B869]">
+          <div className="pt-3 mt-3 border-t border-tint/15 space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-gold">
               Meus extras de Transporte
             </p>
             <div className="space-y-2">{transportExtras.map(renderExtraItemRow)}</div>
@@ -890,7 +890,7 @@ export function CostsTab({
             <div key={category} className="rounded-3xl hoyo-card p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-white">{category}</h3>
-                <span className="text-xs font-bold text-[#CAD4FF]">
+                <span className="text-xs font-bold text-brand-pale">
                   Subtotal: {formatBRL(financialSummary.byCategory[category].documentedTotal)}
                 </span>
               </div>
@@ -927,7 +927,7 @@ export function CostsTab({
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-[#9BA3C2]">
+                      <p className="text-[11px] text-ink-muted">
                         {airbnbHasOverride
                           ? 'Valor preenchido só no seu controle pessoal'
                           : config.airbnbTotalCost !== null
@@ -948,7 +948,7 @@ export function CostsTab({
                         className={`text-[10px] font-bold px-2 py-1 rounded-lg border transition ${
                           airbnbPaid
                             ? 'bg-[#47C5B8]/20 border-[#47C5B8]/45 text-[#8AE5DB]'
-                            : 'bg-[#171C33] border-[#8596D6]/20 text-[#9BA3C2] hover:text-white'
+                            : 'bg-surface-2 border-tint/20 text-ink-muted hover:text-white'
                         }`}
                       >
                         {airbnbPaid ? '✓ Pago' : 'Pago?'}
@@ -969,7 +969,7 @@ export function CostsTab({
                             if (e.key === 'Escape') setEditingItemId(null);
                           }}
                           placeholder="R$"
-                          className="w-24 bg-[#14192D] border border-[#657EF8] rounded-lg px-2 py-1 text-xs text-white"
+                          className="w-24 bg-surface border border-brand rounded-lg px-2 py-1 text-xs text-white"
                         />
                         <button
                           type="button"
@@ -983,7 +983,7 @@ export function CostsTab({
                           <button
                             type="button"
                             onClick={() => resetAmountOverride('airbnb-base')}
-                            className="p-1.5 rounded-lg bg-[#212847] text-[#CBD2EC]"
+                            className="p-1.5 rounded-lg bg-chip text-ink-soft"
                             title="Voltar ao padrão do grupo"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
@@ -995,10 +995,10 @@ export function CostsTab({
                         type="button"
                         onClick={() => startEditingAmount('airbnb-base', airbnbEffectiveAmount)}
                         title="Toque para definir sua parte (só no seu aparelho)"
-                        className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-transparent hover:border-[#E5B869]/50 transition ${
+                        className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-transparent hover:border-gold/50 transition ${
                           airbnbEffectiveAmount !== null
                             ? 'bg-[#47C5B8]/15 text-[#8AE5DB]'
-                            : 'bg-[#E5B869]/15 text-[#F6D794]'
+                            : 'bg-gold/15 text-gold-light'
                         }`}
                       >
                         <span>
@@ -1016,8 +1016,8 @@ export function CostsTab({
               <div className="space-y-2">{itemsInCat.map(renderBudgetItemRow)}</div>
 
               {extrasInCat.length > 0 && (
-                <div className="pt-3 mt-3 border-t border-[#8596D6]/15 space-y-2">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#E5B869]">
+                <div className="pt-3 mt-3 border-t border-tint/15 space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-gold">
                     Meus extras em {category}
                   </p>
                   <div className="space-y-2">{extrasInCat.map(renderExtraItemRow)}</div>
@@ -1029,16 +1029,16 @@ export function CostsTab({
       )}
 
       {/* Seção dedicada: Compras & Extras */}
-      <div className="rounded-3xl hoyo-card border-[#E5B869]/30 p-5 space-y-3">
+      <div className="rounded-3xl hoyo-card border-gold/30 p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <ShoppingBag className="w-4 h-4 text-[#E5B869]" />
+            <ShoppingBag className="w-4 h-4 text-gold" />
             Compras &amp; Extras
             <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full hoyo-accent-pill border">
               Só pra você
             </span>
           </h3>
-          <span className="text-xs font-bold text-[#F6D794] shrink-0">
+          <span className="text-xs font-bold text-gold-light shrink-0">
             Subtotal: {formatBRL(financialSummary.shoppingExtrasTotal)}
           </span>
         </div>
@@ -1046,7 +1046,7 @@ export function CostsTab({
         {shoppingExtras.length > 0 ? (
           <div className="space-y-2">{shoppingExtras.map(renderExtraItemRow)}</div>
         ) : (
-          <p className="text-xs text-[#9BA3C2]">
+          <p className="text-xs text-ink-muted">
             Nenhum item em Compras &amp; Extras ainda. Clique em &ldquo;+ Custo extra&rdquo; no topo para adicionar lembrancinhas, compras na CCXP, etc.
           </p>
         )}

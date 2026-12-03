@@ -27,21 +27,21 @@ export function ShareModal({
             id="shareDialogTitle"
             className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2"
           >
-            <Link2 className="w-5 h-5 text-[#E5B869]" />
+            <Link2 className="w-5 h-5 text-gold" />
             Link do Grupo SP 2026
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="text-[#9BA3C2] hover:text-white p-1.5 rounded-xl bg-[#212847]"
+            className="text-ink-muted hover:text-white p-1.5 rounded-xl bg-chip"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {isPreviewUrl && (
-          <div className="rounded-2xl bg-[#E5B869]/10 border border-[#E5B869]/35 p-3.5 text-xs text-[#FCE6B4] space-y-1">
+          <div className="rounded-2xl bg-gold/10 border border-gold/35 p-3.5 text-xs text-gold-pale space-y-1">
             <p className="font-bold text-white">
               Atenção: Você está rodando em ambiente local/preview
             </p>
@@ -54,7 +54,7 @@ export function ShareModal({
         )}
 
         <div className="space-y-1.5">
-          <label className="block text-xs font-bold text-[#CBD2EC]">
+          <label className="block text-xs font-bold text-ink-soft">
             Link direto (toque na caixa para selecionar tudo):
           </label>
           <input
@@ -63,7 +63,7 @@ export function ShareModal({
             value={url}
             onFocus={(e) => e.currentTarget.select()}
             onClick={(e) => e.currentTarget.select()}
-            className="w-full hoyo-card-inner rounded-xl px-3.5 py-2.5 text-xs text-[#A3B4FF] font-mono select-all"
+            className="w-full hoyo-card-inner rounded-xl px-3.5 py-2.5 text-xs text-brand-light font-mono select-all"
           />
         </div>
 

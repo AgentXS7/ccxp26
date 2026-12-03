@@ -213,10 +213,10 @@ export function AddPersonalStopModal({
               id="personalStopTitle"
               className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2"
             >
-              <Sparkles className="w-4 h-4 text-[#E5B869]" />
+              <Sparkles className="w-4 h-4 text-gold" />
               Adicionar Parada ao Meu Roteiro
             </h3>
-            <p className="text-xs text-[#9BA3C2]">
+            <p className="text-xs text-ink-muted">
               Escolha um lugar do Explorar para montar o seu dia livre sem alterar o roteiro oficial do grupo.
             </p>
           </div>
@@ -224,7 +224,7 @@ export function AddPersonalStopModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="text-[#9BA3C2] hover:text-white p-1.5 rounded-xl bg-[#212847] shrink-0"
+            className="text-ink-muted hover:text-white p-1.5 rounded-xl bg-chip shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -239,7 +239,7 @@ export function AddPersonalStopModal({
               className={`text-xs font-bold py-2 px-3 rounded-lg inline-flex items-center justify-center gap-1.5 transition ${
                 mode === 'explore'
                   ? 'hoyo-accent-btn shadow'
-                  : 'text-[#9BA3C2] hover:text-white'
+                  : 'text-ink-muted hover:text-white'
               }`}
             >
               <Compass className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export function AddPersonalStopModal({
               className={`text-xs font-bold py-2 px-3 rounded-lg inline-flex items-center justify-center gap-1.5 transition ${
                 mode === 'manual'
                   ? 'hoyo-accent-btn shadow'
-                  : 'text-[#9BA3C2] hover:text-white'
+                  : 'text-ink-muted hover:text-white'
               }`}
             >
               <PencilLine className="w-3.5 h-3.5" />
@@ -262,16 +262,16 @@ export function AddPersonalStopModal({
           {/* Dia & Turno */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-bold text-[#CBD2EC] mb-1">
+              <label className="block text-[11px] font-bold text-ink-soft mb-1">
                 Dia da viagem
               </label>
               <select
                 value={selectedDay}
                 onChange={(e) => setSelectedDay(e.target.value)}
-                className="w-full hoyo-card-inner rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                className="w-full hoyo-card-inner rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand"
               >
                 {days.map((d) => (
-                  <option key={d.date} value={d.date} className="bg-[#14192D]">
+                  <option key={d.date} value={d.date} className="bg-surface">
                     {d.shortLabel} ({d.weekday}) — {d.badge}
                   </option>
                 ))}
@@ -279,16 +279,16 @@ export function AddPersonalStopModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-[#CBD2EC] mb-1">
+              <label className="block text-[11px] font-bold text-ink-soft mb-1">
                 Turno
               </label>
               <select
                 value={shift}
                 onChange={(e) => setShift(e.target.value as ShiftType)}
-                className="w-full hoyo-card-inner rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                className="w-full hoyo-card-inner rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand"
               >
                 {SHIFTS.map((s) => (
-                  <option key={s} value={s} className="bg-[#14192D]">
+                  <option key={s} value={s} className="bg-surface">
                     {s}
                   </option>
                 ))}
@@ -300,7 +300,7 @@ export function AddPersonalStopModal({
             /* Busca no Explorar */
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <label className="text-[11px] font-bold text-[#CBD2EC]">
+                <label className="text-[11px] font-bold text-ink-soft">
                   Escolha um lugar do Explorar *
                 </label>
                 <button
@@ -309,26 +309,26 @@ export function AddPersonalStopModal({
                     onClose();
                     onOpenNewPlaceModal(selectedDay, shift);
                   }}
-                  className="text-[11px] font-bold text-[#8CA0FF] hover:text-white transition"
+                  className="text-[11px] font-bold text-brand-light hover:text-white transition"
                 >
                   + Criar lugar novo no Explorar
                 </button>
               </div>
 
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-[#8F97B8] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Buscar restaurante, parque, loja, bar..."
-                  className="w-full hoyo-card-inner rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                  className="w-full hoyo-card-inner rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-brand"
                 />
               </div>
 
               <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
                 {availableAttractions.length === 0 ? (
-                  <p className="text-xs text-[#9BA3C2] text-center py-4">
+                  <p className="text-xs text-ink-muted text-center py-4">
                     Nenhum lugar encontrado. Clique em “+ Criar lugar novo no Explorar” acima!
                   </p>
                 ) : (
@@ -341,24 +341,24 @@ export function AddPersonalStopModal({
                         onClick={() => setSelectedAttrId(attr.id)}
                         className={`w-full text-left rounded-xl p-2 border flex items-center gap-2.5 transition ${
                           isSelected
-                            ? 'bg-[#20274A] border-[#E5B869] shadow'
-                            : 'hoyo-card-inner hover:border-[#8596D6]/45'
+                            ? 'bg-raised border-gold shadow'
+                            : 'hoyo-card-inner hover:border-tint/45'
                         }`}
                       >
                         <img
                           src={attr.imageUrl}
                           alt=""
                           onError={handleImgError}
-                          className="w-10 h-10 rounded-lg object-cover shrink-0 bg-[#0C0F1D]"
+                          className="w-10 h-10 rounded-lg object-cover shrink-0 bg-canvas"
                         />
                         <div className="min-w-0 flex-1">
                           <p className="text-xs font-bold text-white truncate">{attr.name}</p>
-                          <p className="text-[10px] text-[#9BA3C2] truncate flex items-center gap-1">
-                            <MapPin className="w-2.5 h-2.5 shrink-0 text-[#E5B869]" />
+                          <p className="text-[10px] text-ink-muted truncate flex items-center gap-1">
+                            <MapPin className="w-2.5 h-2.5 shrink-0 text-gold" />
                             {attr.category} • {attr.region}
                           </p>
                         </div>
-                        {isSelected && <Check className="w-4 h-4 text-[#E5B869] shrink-0" />}
+                        {isSelected && <Check className="w-4 h-4 text-gold shrink-0" />}
                       </button>
                     );
                   })
@@ -369,7 +369,7 @@ export function AddPersonalStopModal({
             /* Criação manual */
             <div className="space-y-2.5">
               <div>
-                <label className="block text-[11px] font-bold text-[#CBD2EC] mb-1">
+                <label className="block text-[11px] font-bold text-ink-soft mb-1">
                   Nome do rolê / parada *
                 </label>
                 <input
@@ -377,11 +377,11 @@ export function AddPersonalStopModal({
                   value={manualTitle}
                   onChange={(e) => setManualTitle(e.target.value)}
                   placeholder="Ex: Café na Paulista, Compras na 25 de Março..."
-                  className="w-full hoyo-card-inner rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                  className="w-full hoyo-card-inner rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#CBD2EC] mb-1">
+                <label className="block text-[11px] font-bold text-ink-soft mb-1">
                   Local / Subtítulo (opcional)
                 </label>
                 <input
@@ -389,7 +389,7 @@ export function AddPersonalStopModal({
                   value={manualSubtitle}
                   onChange={(e) => setManualSubtitle(e.target.value)}
                   placeholder="Ex: Av. Paulista • Encontro depois do almoço"
-                  className="w-full hoyo-card-inner rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                  className="w-full hoyo-card-inner rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand"
                 />
               </div>
             </div>
@@ -398,7 +398,7 @@ export function AddPersonalStopModal({
           {/* Horário e nota pessoal */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label className="block text-[11px] font-bold text-[#CBD2EC] mb-1">
+              <label className="block text-[11px] font-bold text-ink-soft mb-1">
                 Horário (opcional)
               </label>
               <input
@@ -414,7 +414,7 @@ export function AddPersonalStopModal({
                 className={`w-full hoyo-card-inner rounded-xl px-3 py-2 text-xs text-white focus:outline-none ${
                   !timeValidation.valid
                     ? 'border-[#EC6B6B] focus:border-[#EC6B6B]'
-                    : 'focus:border-[#657EF8]'
+                    : 'focus:border-brand'
                 }`}
               />
               {!timeValidation.valid ? (
@@ -432,7 +432,7 @@ export function AddPersonalStopModal({
               )}
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold text-[#CBD2EC] mb-1">
+              <label className="block text-[11px] font-bold text-ink-soft mb-1">
                 Lembrete pessoal (opcional)
               </label>
               <input
@@ -440,7 +440,7 @@ export function AddPersonalStopModal({
                 value={customNote}
                 onChange={(e) => setCustomNote(e.target.value)}
                 placeholder="Ex: Passar antes do cinema..."
-                className="w-full hoyo-card-inner rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                className="w-full hoyo-card-inner rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand"
               />
             </div>
           </div>
@@ -449,7 +449,7 @@ export function AddPersonalStopModal({
           {otherMembers.length > 0 && (
             <div className="rounded-2xl hoyo-card-inner p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[#CBD2EC] flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-ink-soft flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5 text-[#8AE5DB]" />
                   Convidar amigos do grupo (opcional)
                 </span>
@@ -462,7 +462,7 @@ export function AddPersonalStopModal({
                         : otherMembers.map((m) => m.id)
                     )
                   }
-                  className="text-[10px] font-bold text-[#8CA0FF] hover:text-white"
+                  className="text-[10px] font-bold text-brand-light hover:text-white"
                 >
                   {invitedMemberIds.length === otherMembers.length
                     ? 'Limpar'
@@ -484,7 +484,7 @@ export function AddPersonalStopModal({
                       className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-xl border transition ${
                         selected
                           ? 'bg-[#47C5B8]/18 border-[#47C5B8] text-[#BFF4ED]'
-                          : 'bg-[#14192D] border-[#8596D6]/20 text-[#CBD2EC] hover:border-[#8596D6]/45'
+                          : 'bg-surface border-tint/20 text-ink-soft hover:border-tint/45'
                       }`}
                     >
                       <UserAvatar
@@ -506,7 +506,7 @@ export function AddPersonalStopModal({
                 })}
               </div>
 
-              <p className="text-[10px] text-[#9BA3C2]">
+              <p className="text-[10px] text-ink-muted">
                 {invitedMemberIds.length > 0
                   ? 'Eles vão receber um aviso do mascote para aceitar (com checagem de conflitos no roteiro deles)!'
                   : 'Sem selecionar ninguém, fica salvo só no seu roteiro pessoal.'}
@@ -515,12 +515,12 @@ export function AddPersonalStopModal({
           )}
 
           {sameAttractionWarnings.length > 0 && (
-            <div className="rounded-2xl bg-[#E5B869]/12 border border-[#E5B869]/45 p-3 text-xs text-[#FCE7BE] space-y-1">
-              <p className="font-bold flex items-center gap-1.5 text-[#F6D794]">
+            <div className="rounded-2xl bg-gold/12 border border-gold/45 p-3 text-xs text-gold-pale space-y-1">
+              <p className="font-bold flex items-center gap-1.5 text-gold-light">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                 Esta atração já está no roteiro!
               </p>
-              <ul className="space-y-0.5 text-[11px] text-[#FCE7BE]/90 pl-5 list-disc">
+              <ul className="space-y-0.5 text-[11px] text-gold-pale/90 pl-5 list-disc">
                 {sameAttractionWarnings.map((match) => (
                   <li key={match.id}>
                     <strong>{formatDayShort(match.dayDate)}</strong>
@@ -529,7 +529,7 @@ export function AddPersonalStopModal({
                   </li>
                 ))}
               </ul>
-              <p className="text-[11px] text-[#F6D794]/90 pt-0.5">
+              <p className="text-[11px] text-gold-light/90 pt-0.5">
                 Tem certeza que quer adicionar mesmo assim?
               </p>
             </div>
@@ -556,7 +556,7 @@ export function AddPersonalStopModal({
             disabled={!canSubmit}
             className={`w-full disabled:opacity-45 disabled:cursor-not-allowed font-extrabold text-xs py-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 transition shadow-lg ${
               hasWarnings
-                ? 'bg-[#E5B869] hover:bg-[#f0c77c] text-[#14192D]'
+                ? 'bg-gold hover:bg-gold-light text-surface'
                 : 'hoyo-accent-btn'
             }`}
           >

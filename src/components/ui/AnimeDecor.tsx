@@ -12,7 +12,7 @@ export function CornerOrnaments({ className = '' }: { className?: string }) {
       {/* Canto superior esquerdo */}
       <svg
         viewBox="0 0 28 28"
-        className="absolute top-2 left-2 w-5 h-5 text-[#E5B869]/45"
+        className="absolute top-2 left-2 w-5 h-5 text-gold/45"
         fill="none"
       >
         <path d="M2 14V4a2 2 0 0 1 2-2h10" stroke="currentColor" strokeWidth="1.5" />
@@ -21,7 +21,7 @@ export function CornerOrnaments({ className = '' }: { className?: string }) {
       {/* Canto superior direito */}
       <svg
         viewBox="0 0 28 28"
-        className="absolute top-2 right-2 w-5 h-5 text-[#E5B869]/45"
+        className="absolute top-2 right-2 w-5 h-5 text-gold/45"
         fill="none"
       >
         <path d="M14 2h10a2 2 0 0 1 2 2v10" stroke="currentColor" strokeWidth="1.5" />
@@ -30,7 +30,7 @@ export function CornerOrnaments({ className = '' }: { className?: string }) {
       {/* Canto inferior esquerdo */}
       <svg
         viewBox="0 0 28 28"
-        className="absolute bottom-2 left-2 w-4 h-4 text-[#8596D6]/30"
+        className="absolute bottom-2 left-2 w-4 h-4 text-tint/30"
         fill="none"
       >
         <path d="M2 14v10a2 2 0 0 0 2 2h10" stroke="currentColor" strokeWidth="1.5" />
@@ -38,7 +38,7 @@ export function CornerOrnaments({ className = '' }: { className?: string }) {
       {/* Canto inferior direito */}
       <svg
         viewBox="0 0 28 28"
-        className="absolute bottom-2 right-2 w-4 h-4 text-[#8596D6]/30"
+        className="absolute bottom-2 right-2 w-4 h-4 text-tint/30"
         fill="none"
       >
         <path d="M26 14v10a2 2 0 0 1-2 2H14" stroke="currentColor" strokeWidth="1.5" />
@@ -67,17 +67,17 @@ export function WaypointCrystalIcon({ className = 'w-5 h-5' }: { className?: str
       <path
         d="M16 3L24 14L16 29L8 14L16 3Z"
         fill="url(#waypointGrad)"
-        stroke="#E5B869"
+        stroke="var(--sp-gold)"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
-      <path d="M16 3V29" stroke="#FFF6D6" strokeOpacity="0.45" strokeWidth="1" />
-      <path d="M8 14H24" stroke="#FFF6D6" strokeOpacity="0.35" strokeWidth="1" />
-      <circle cx="16" cy="14" r="2.2" fill="#FFF6D6" />
+      <path d="M16 3V29" stroke="var(--sp-gold-pale)" strokeOpacity="0.45" strokeWidth="1" />
+      <path d="M8 14H24" stroke="var(--sp-gold-pale)" strokeOpacity="0.35" strokeWidth="1" />
+      <circle cx="16" cy="14" r="2.2" fill="var(--sp-gold-pale)" />
       <defs>
         <linearGradient id="waypointGrad" x1="8" y1="3" x2="24" y2="29" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#8CA0FF" />
-          <stop offset="0.55" stopColor="#657EF8" />
+          <stop style={{ stopColor: 'var(--sp-brand-light)' }} />
+          <stop offset="0.55" style={{ stopColor: 'var(--brand-accent)' }} />
           <stop offset="1" stopColor="#47C5B8" />
         </linearGradient>
       </defs>
@@ -98,12 +98,12 @@ export function QuestDivider({
   return (
     <div className="flex items-center gap-3">
       <div className="flex items-center gap-2 shrink-0">
-        <StarSparkleIcon className="w-3.5 h-3.5 text-[#E5B869]" />
-        <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#CBD2EC]">
+        <StarSparkleIcon className="w-3.5 h-3.5 text-gold" />
+        <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
           {label}
         </span>
       </div>
-      <div className="h-px flex-1 bg-gradient-to-r from-[#E5B869]/40 via-[#8596D6]/20 to-transparent" />
+      <div className="h-px flex-1 bg-gradient-to-r from-gold/40 via-tint/20 to-transparent" />
       {rightSlot && <div className="shrink-0">{rightSlot}</div>}
     </div>
   );
@@ -121,20 +121,20 @@ export function ArcadeTicketEmblem({ className = 'w-12 h-12' }: { className?: st
         width="40"
         height="28"
         rx="8"
-        fill="#151C38"
-        stroke="#E5B869"
+        fill="var(--sp-surface)"
+        stroke="var(--sp-gold)"
         strokeOpacity="0.55"
         strokeWidth="1.5"
       />
       {/* D-pad pixel */}
-      <path d="M13 20h4v3h3v4h-3v3h-4v-3h-3v-4h3v-3Z" fill="#8CA0FF" />
+      <path d="M13 20h4v3h3v4h-3v3h-4v-3h-3v-4h3v-3Z" fill="var(--sp-brand-light)" />
       {/* Botões A / B */}
       <circle cx="33" cy="22" r="2.3" fill="#EC6B6B" />
       <circle cx="38" cy="26" r="2.3" fill="#47C5B8" />
       {/* Sparkle */}
       <path
         d="M25 14l.9 2.6L28.5 18l-2.6.9L25 21.5l-.9-2.6L21.5 18l2.6-.9L25 14Z"
-        fill="#E5B869"
+        fill="var(--sp-gold)"
       />
     </svg>
   );
@@ -240,19 +240,19 @@ export function AnimeDislikeIcon({ className = 'w-4 h-4' }: { className?: string
         height="19.6"
         rx="6.5"
         fill="url(#hoyoDislikeBg)"
-        stroke="#A4B0DE"
+        stroke="var(--sp-ink-muted)"
         strokeWidth="1.5"
       />
       <path
         d="M9 9l6 6M15 9l-6 6"
-        stroke="#EEF1FA"
+        stroke="var(--sp-ink)"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
       <defs>
         <linearGradient id="hoyoDislikeBg" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#4A5582" />
-          <stop offset="1" stopColor="#2B3254" />
+          <stop style={{ stopColor: 'var(--sp-line)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--sp-chip)' }} />
         </linearGradient>
       </defs>
     </svg>

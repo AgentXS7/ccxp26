@@ -60,7 +60,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                   className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
                     isDanger
                       ? 'bg-[#EC6B6B]/18 border-[#EC6B6B]/40 text-[#FFB4B4]'
-                      : 'bg-[#E5B869]/18 border-[#E5B869]/40 text-[#F6D794]'
+                      : 'bg-gold/18 border-gold/40 text-gold-light'
                   }`}
                 >
                   {isDanger ? (
@@ -81,13 +81,13 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => finish(false)}
                 aria-label="Fechar"
-                className="text-[#9BA3C2] hover:text-white p-1.5 rounded-xl bg-[#212847] shrink-0"
+                className="text-ink-muted hover:text-white p-1.5 rounded-xl bg-chip shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#CBD2EC] leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
               {request.message}
             </p>
 
@@ -95,7 +95,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => finish(false)}
-                className="bg-[#212847] hover:bg-[#2B3359] border border-[#8596D6]/25 text-[#CBD2EC] hover:text-white font-bold text-xs py-3 px-4 rounded-xl transition"
+                className="bg-chip hover:bg-line border border-tint/25 text-ink-soft hover:text-white font-bold text-xs py-3 px-4 rounded-xl transition"
               >
                 {request.cancelLabel || 'Cancelar'}
               </button>

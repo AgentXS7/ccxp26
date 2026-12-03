@@ -22,6 +22,7 @@ import type {
   SharedStopInvite,
 } from '../../types';
 import { useConfirm } from '../ui/ConfirmProvider';
+import { CopyAddressButton, getCopyableAttractionAddress } from '../ui/CopyAddressButton';
 import { HoyoDialog } from '../ui/HoyoDialog';
 import { UserAvatar } from '../ui/UserAvatar';
 
@@ -100,7 +101,7 @@ export function StopInvitesModal({
                 ? 'bg-[#47C5B8]/15 border-[#47C5B8]/35 text-[#8AE5DB]'
                 : status === 'declined'
                 ? 'bg-[#EC6B6B]/15 border-[#EC6B6B]/30 text-[#FFB4B4]'
-                : 'bg-[#171C33] border-[#8596D6]/25 text-[#9BA3C2]'
+                : 'bg-surface-2 border-tint/25 text-ink-muted'
             }`}
           >
             {status === 'accepted'
@@ -123,10 +124,10 @@ export function StopInvitesModal({
               id="stopInvitesModalTitle"
               className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2"
             >
-              <Mail className="w-5 h-5 text-[#E5B869]" />
+              <Mail className="w-5 h-5 text-gold" />
               <span>Convites de Roteiro</span>
             </h3>
-            <p className="text-xs text-[#9BA3C2]">
+            <p className="text-xs text-ink-muted">
               Apenas convites com ações pendentes aparecem aqui. Quando respondidos, os rolês aceitos já ficam definidos direto no Roteiro.
             </p>
           </div>
@@ -134,7 +135,7 @@ export function StopInvitesModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="text-[#9BA3C2] hover:text-white p-1.5 rounded-xl bg-[#212847] shrink-0"
+            className="text-ink-muted hover:text-white p-1.5 rounded-xl bg-chip shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -148,7 +149,7 @@ export function StopInvitesModal({
             className={`text-xs font-bold py-2 px-2.5 rounded-lg inline-flex items-center justify-center gap-1.5 transition ${
               activeView === 'received'
                 ? 'hoyo-accent-btn shadow'
-                : 'text-[#9BA3C2] hover:text-white'
+                : 'text-ink-muted hover:text-white'
             }`}
           >
             <Inbox className="w-3.5 h-3.5 shrink-0" />
@@ -166,7 +167,7 @@ export function StopInvitesModal({
             className={`text-xs font-bold py-2 px-2.5 rounded-lg inline-flex items-center justify-center gap-1.5 transition ${
               activeView === 'sent'
                 ? 'hoyo-accent-btn shadow'
-                : 'text-[#9BA3C2] hover:text-white'
+                : 'text-ink-muted hover:text-white'
             }`}
           >
             <Send className="w-3.5 h-3.5 shrink-0" />
@@ -177,8 +178,8 @@ export function StopInvitesModal({
         {activeView === 'received' ? (
           <div className="space-y-3">
             {pendingReceived.length === 0 ? (
-              <div className="rounded-2xl hoyo-card-inner p-5 text-xs text-[#9BA3C2] text-center space-y-1.5">
-                <CalendarCheck2 className="w-7 h-7 text-[#8CA0FF] mx-auto opacity-80" />
+              <div className="rounded-2xl hoyo-card-inner p-5 text-xs text-ink-muted text-center space-y-1.5">
+                <CalendarCheck2 className="w-7 h-7 text-brand-light mx-auto opacity-80" />
                 <p>Tudo em dia! Nenhum convite pendente para você responder.</p>
                 <p className="text-[11px] opacity-80">
                   Os rolês que você aceitou ficam salvos direto na aba Roteiro (e os recusados somem automaticamente).
@@ -213,7 +214,7 @@ export function StopInvitesModal({
                         <div
                           key={invite.id}
                           className={`rounded-2xl hoyo-card-inner p-4 space-y-3 border ${
-                            hasWarnings ? 'border-[#E5B869]/45' : 'border-[#47C5B8]/35'
+                            hasWarnings ? 'border-gold/45' : 'border-[#47C5B8]/35'
                           }`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -224,7 +225,7 @@ export function StopInvitesModal({
                                 sizeClass="w-7 h-7"
                                 textClass="text-xs"
                               />
-                              <span className="text-xs text-[#CBD2EC] truncate">
+                              <span className="text-xs text-ink-soft truncate">
                                 <strong className="text-white">
                                   {invite.createdByName}
                                 </strong>{' '}
@@ -236,8 +237,8 @@ export function StopInvitesModal({
                               <span className="px-2 py-0.5 rounded-lg hoyo-accent-pill border">
                                 {formatDayShort(invite.stop.dayDate)}
                               </span>
-                              <span className="px-2 py-0.5 rounded-lg bg-[#212847] text-[#CBD2EC] inline-flex items-center gap-1">
-                                <Clock className="w-3 h-3 text-[#E5B869]" />
+                              <span className="px-2 py-0.5 rounded-lg bg-chip text-ink-soft inline-flex items-center gap-1">
+                                <Clock className="w-3 h-3 text-gold" />
                                 {invite.stop.timeLabel}
                               </span>
                             </div>
@@ -249,21 +250,30 @@ export function StopInvitesModal({
                                 src={linkedAttr.imageUrl}
                                 alt={linkedAttr.name}
                                 onError={handleImgError}
-                                className="w-14 h-14 rounded-xl object-cover shrink-0 bg-[#0C0F1D]"
+                                className="w-14 h-14 rounded-xl object-cover shrink-0 bg-canvas"
                               />
                             )}
                             <div className="min-w-0 flex-1 space-y-0.5">
                               <h4 className="text-sm font-extrabold text-white leading-snug">
                                 {invite.stop.title}
                               </h4>
-                              {invite.stop.subtitle && (
-                                <p className="text-[11px] text-[#A3B4FF] flex items-center gap-1">
-                                  <MapPin className="w-3 h-3 shrink-0 text-[#E5B869]" />
-                                  <span className="truncate">{invite.stop.subtitle}</span>
-                                </p>
+                              {(linkedAttr || invite.stop.subtitle) && (
+                                <div className="text-[11px] text-brand-light flex items-center gap-1.5 min-w-0">
+                                  <MapPin className="w-3 h-3 shrink-0 text-gold" />
+                                  <span className="truncate">
+                                    {linkedAttr ? linkedAttr.address : invite.stop.subtitle}
+                                  </span>
+                                  <CopyAddressButton
+                                    address={
+                                      linkedAttr
+                                        ? getCopyableAttractionAddress(linkedAttr)
+                                        : invite.stop.subtitle || ''
+                                    }
+                                  />
+                                </div>
                               )}
                               {invite.stop.details && (
-                                <p className="text-xs text-[#CBD2EC] leading-relaxed pt-0.5 line-clamp-3">
+                                <p className="text-xs text-ink-soft leading-relaxed pt-0.5 line-clamp-3">
                                   {invite.stop.details}
                                 </p>
                               )}
@@ -273,8 +283,8 @@ export function StopInvitesModal({
                           {renderParticipantChips(invite)}
 
                           {samePlaceMatches.length > 0 && (
-                            <div className="rounded-xl bg-[#E5B869]/12 border border-[#E5B869]/40 p-2.5 text-[11px] text-[#FCE7BE] space-y-1">
-                              <p className="font-bold flex items-center gap-1 text-[#F6D794]">
+                            <div className="rounded-xl bg-gold/12 border border-gold/40 p-2.5 text-[11px] text-gold-pale space-y-1">
+                              <p className="font-bold flex items-center gap-1 text-gold-light">
                                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                                 Você já tem esse passeio no roteiro:
                               </p>
@@ -315,7 +325,7 @@ export function StopInvitesModal({
                               onClick={() => onRespondInvite(invite.id, 'accepted')}
                               className={`flex-1 min-w-[130px] font-extrabold text-xs py-2.5 px-3 rounded-xl inline-flex items-center justify-center gap-1.5 transition ${
                                 hasWarnings
-                                  ? 'bg-[#E5B869] hover:bg-[#f0c77c] text-[#14192D]'
+                                  ? 'bg-gold hover:bg-gold-light text-surface'
                                   : 'hoyo-accent-btn'
                               }`}
                             >
@@ -339,7 +349,7 @@ export function StopInvitesModal({
                                 onJumpToDay(invite.stop.dayDate);
                                 onClose();
                               }}
-                              className="text-xs font-semibold px-3 py-2.5 rounded-xl bg-[#212847] border border-[#8596D6]/25 text-[#CAD4FF] hover:text-white transition"
+                              className="text-xs font-semibold px-3 py-2.5 rounded-xl bg-chip border border-tint/25 text-brand-pale hover:text-white transition"
                             >
                               Ver dia
                             </button>
@@ -352,8 +362,8 @@ export function StopInvitesModal({
         ) : (
           <div className="space-y-2.5">
             {pendingSent.length === 0 ? (
-              <div className="rounded-2xl hoyo-card-inner p-5 text-xs text-[#9BA3C2] text-center space-y-1.5">
-                <Send className="w-7 h-7 text-[#8CA0FF] mx-auto opacity-80" />
+              <div className="rounded-2xl hoyo-card-inner p-5 text-xs text-ink-muted text-center space-y-1.5">
+                <Send className="w-7 h-7 text-brand-light mx-auto opacity-80" />
                 <p>Nenhum convite aguardando resposta no momento.</p>
                 <p className="text-[11px] opacity-80">
                   Assim que todos os convidados respondem, o rolê sai desta caixa e fica definido no Roteiro de quem aceitou.
@@ -376,20 +386,29 @@ export function StopInvitesModal({
                             src={linkedAttr.imageUrl}
                             alt={linkedAttr.name}
                             onError={handleImgError}
-                            className="w-11 h-11 rounded-xl object-cover shrink-0 bg-[#0C0F1D]"
+                            className="w-11 h-11 rounded-xl object-cover shrink-0 bg-canvas"
                           />
                         )}
                         <div className="min-w-0 space-y-0.5">
-                          <p className="text-[11px] font-bold text-[#8CA0FF]">
+                          <p className="text-[11px] font-bold text-brand-light">
                             {formatDayShort(invite.stop.dayDate)} • {invite.stop.timeLabel}
                           </p>
                           <p className="text-xs sm:text-sm font-bold text-white leading-snug">
                             {invite.stop.title}
                           </p>
-                          {invite.stop.subtitle && (
-                            <p className="text-[11px] text-[#9BA3C2] truncate">
-                              {invite.stop.subtitle}
-                            </p>
+                          {(linkedAttr || invite.stop.subtitle) && (
+                            <div className="text-[11px] text-ink-muted flex items-center gap-1.5 min-w-0">
+                              <span className="truncate">
+                                {linkedAttr ? linkedAttr.address : invite.stop.subtitle}
+                              </span>
+                              <CopyAddressButton
+                                address={
+                                  linkedAttr
+                                    ? getCopyableAttractionAddress(linkedAttr)
+                                    : invite.stop.subtitle || ''
+                                }
+                              />
+                            </div>
                           )}
                         </div>
                       </div>
@@ -401,7 +420,7 @@ export function StopInvitesModal({
                             onJumpToDay(invite.stop.dayDate);
                             onClose();
                           }}
-                          className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-[#212847] text-[#CAD4FF] hover:text-white"
+                          className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-chip text-brand-pale hover:text-white"
                         >
                           Ver dia
                         </button>

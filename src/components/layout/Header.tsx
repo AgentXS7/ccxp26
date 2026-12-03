@@ -68,7 +68,7 @@ export function Header({
   onShareWhatsApp,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 w-full bg-[#0C0F1D]/90 backdrop-blur-xl border-b border-[#8596D6]/15 pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-30 w-full bg-canvas/90 backdrop-blur-xl border-b border-tint/15 pt-[env(safe-area-inset-top)]">
       <div className="max-w-5xl mx-auto px-2.5 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
         {/* Marca SP 2026 com a Logo Personalizada */}
         <button
@@ -79,23 +79,23 @@ export function Header({
           <img
             src="/icon-192.png"
             alt="SP 2026"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-[#E5B869]/50 shadow-lg object-cover shrink-0"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-gold/50 shadow-lg object-cover shrink-0"
           />
           <div className="leading-tight min-w-0">
-            <span className="flex items-center gap-1 text-xs sm:text-sm font-extrabold text-[#F3F5FC] tracking-tight whitespace-nowrap">
+            <span className="flex items-center gap-1 text-xs sm:text-sm font-extrabold text-ink tracking-tight whitespace-nowrap">
               SP 2026
-              <span className="text-[10px] text-[#E5B869]" aria-hidden="true">
+              <span className="text-[10px] text-gold" aria-hidden="true">
                 ✦
               </span>
             </span>
-            <span className="hidden sm:block text-[10px] text-[#9BA3C2]">03–10 Dez • Grupo</span>
+            <span className="hidden sm:block text-[10px] text-ink-muted">03–10 Dez • Grupo</span>
           </div>
         </button>
 
         {/* Navegação Desktop estilo pílulas HoYoLAB */}
         <nav
           aria-label="Navegação Principal"
-          className="hidden md:flex items-center gap-1 bg-[#14192D]/95 border border-[#8596D6]/18 p-1 rounded-2xl"
+          className="hidden md:flex items-center gap-1 bg-surface/95 border border-tint/18 p-1 rounded-2xl"
         >
           {NAV_ITEMS.map((tab) => {
             const Icon = tab.icon;
@@ -108,7 +108,7 @@ export function Header({
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
                   active
                     ? 'hoyo-accent-btn shadow-md'
-                    : 'text-[#9BA3C2] hover:text-white hover:bg-white/5'
+                    : 'text-ink-muted hover:text-white hover:bg-white/5'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -128,7 +128,7 @@ export function Header({
               title="Adicionar ícone SP 2026 na tela inicial do celular"
               aria-label="Instalar App"
             >
-              <Smartphone className="w-3.5 h-3.5 text-[#E5B869]" />
+              <Smartphone className="w-3.5 h-3.5 text-gold" />
               <span className="hidden sm:inline">App</span>
             </button>
           )}
@@ -137,7 +137,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenThemeModal}
-            className="inline-flex items-center justify-center p-2 rounded-xl bg-[#171C33] border border-[#8596D6]/20 text-[#E5B869] hover:border-[#E5B869]/50 transition shrink-0"
+            className="inline-flex items-center justify-center p-2 rounded-xl bg-surface-2 border border-tint/20 text-gold hover:border-gold/50 transition shrink-0"
             title="Personalizar tema e visual no seu celular"
             aria-label="Personalizar tema"
           >
@@ -151,14 +151,14 @@ export function Header({
             className={`relative inline-flex items-center justify-center p-2 rounded-xl border transition shrink-0 ${
               pendingInvitesCount > 0
                 ? 'bg-[#47C5B8]/18 border-[#47C5B8]/55 text-[#8AE5DB]'
-                : 'bg-[#171C33] border-[#8596D6]/20 text-[#CAD4FF] hover:border-[#E5B869]/45 hover:text-white'
+                : 'bg-surface-2 border-tint/20 text-brand-pale hover:border-gold/45 hover:text-white'
             }`}
             title="Roteiros recebidos e enviados"
             aria-label="Roteiros recebidos e enviados"
           >
             <Mail className="w-3.5 h-3.5" />
             {pendingInvitesCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#EC6B6B] text-white text-[10px] font-black leading-none flex items-center justify-center border-2 border-[#0C0F1D] animate-pulse">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#EC6B6B] text-white text-[10px] font-black leading-none flex items-center justify-center border-2 border-canvas animate-pulse">
                 {pendingInvitesCount}
               </span>
             )}
@@ -172,10 +172,10 @@ export function Header({
               syncStatus === 'synced'
                 ? 'bg-[#47C5B8]/12 border-[#47C5B8]/35 text-[#8AE5DB]'
                 : syncStatus === 'syncing'
-                ? 'bg-[#657EF8]/15 border-[#657EF8]/40 text-[#B8C5FF]'
+                ? 'bg-brand/15 border-brand/40 text-brand-pale'
                 : syncStatus === 'error'
                 ? 'bg-[#EC6B6B]/15 border-[#EC6B6B]/40 text-[#FFB5B5]'
-                : 'bg-[#171C33] border-[#8596D6]/20 text-[#9BA3C2] hover:text-white'
+                : 'bg-surface-2 border-tint/20 text-ink-muted hover:text-white'
             }`}
             title={
               pendingQueueCount > 0
@@ -197,7 +197,7 @@ export function Header({
               </>
             ) : syncStatus === 'syncing' ? (
               <>
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#657EF8]" />
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-brand" />
                 <span className="hidden sm:inline">Sync</span>
               </>
             ) : syncStatus === 'error' ? (
@@ -212,7 +212,7 @@ export function Header({
               </>
             )}
             {pendingQueueCount > 0 && (
-              <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-[#E5B869] text-[#0C0F1D] text-[10px] font-black leading-none">
+              <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-gold text-canvas text-[10px] font-black leading-none">
                 {pendingQueueCount}
               </span>
             )}
@@ -222,7 +222,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenVoterModal}
-            className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-1.5 rounded-xl bg-[#171C33] border border-[#8596D6]/20 text-[#EEF1FA] hover:border-[#E5B869]/45 transition max-w-[92px] sm:max-w-[150px] shrink-0"
+            className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-1.5 rounded-xl bg-surface-2 border border-tint/20 text-ink hover:border-gold/45 transition max-w-[92px] sm:max-w-[150px] shrink-0"
             title="Seu perfil (foto e nome)"
           >
             <UserAvatar
@@ -238,11 +238,11 @@ export function Header({
           <button
             type="button"
             onClick={onCopyLink}
-            className="flex items-center gap-1 bg-[#1B223E] hover:bg-[#232B4D] border border-[#8596D6]/25 text-[#EEF1FA] text-xs font-bold p-2 sm:px-2.5 sm:py-2 rounded-xl transition shrink-0"
+            className="flex items-center gap-1 bg-elevated hover:bg-chip border border-tint/25 text-ink text-xs font-bold p-2 sm:px-2.5 sm:py-2 rounded-xl transition shrink-0"
             title="Copiar link para compartilhar com o grupo"
             aria-label="Copiar link"
           >
-            <Link2 className="w-3.5 h-3.5 text-[#8CA0FF]" />
+            <Link2 className="w-3.5 h-3.5 text-brand-light" />
             <span className="hidden sm:inline">Copiar Link</span>
           </button>
 

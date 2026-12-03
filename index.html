@@ -13,6 +13,21 @@
     />
     <meta name="theme-color" content="#0C0F1D" />
     <meta name="color-scheme" content="dark" />
+    <script>
+      // Aplica o tema salvo antes do React carregar (evita "piscar" o tema padrão ao abrir o app)
+      (function () {
+        try {
+          var bars = { geo: '#110F0B', anemo: '#071312', pyro: '#0C0707', electro: '#0A0815', sakura: '#120A11' };
+          var prefs = JSON.parse(localStorage.getItem('sp2026_user_prefs_v1') || 'null');
+          var t = prefs && prefs.themePreset;
+          if (t && bars[t]) {
+            document.documentElement.setAttribute('data-theme', t);
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', bars[t]);
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- iOS / iPhone PWA -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -37,7 +52,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#0C0F1D] text-[#EEF1FA] antialiased">
+  <body class="bg-canvas text-ink antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

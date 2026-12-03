@@ -22,6 +22,7 @@ import {
 import { buildShareableUrl, isLocalOrPreviewUrl } from './lib/sharing';
 import { STORAGE_KEYS } from './lib/storage';
 import { readInitialSupabaseConfig } from './lib/supabase';
+import { applyThemePreset } from './lib/theme';
 import {
   copyTextFallback,
   getOrCreateDeviceToken,
@@ -103,12 +104,7 @@ export default function App() {
   const [themeModalOpen, setThemeModalOpen] = useState(false);
 
   useEffect(() => {
-    if (typeof document === 'undefined') return;
-    if (userPrefs.themePreset === 'hoyolab') {
-      delete document.documentElement.dataset.theme;
-    } else {
-      document.documentElement.dataset.theme = userPrefs.themePreset;
-    }
+    applyThemePreset(userPrefs.themePreset);
   }, [userPrefs.themePreset]);
 
   // PWA (iOS + Android)
@@ -1495,7 +1491,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip text-[#EEF1FA] pb-28 md:pb-12 selection:bg-[#657EF8] selection:text-white">
+    <div className="min-h-screen overflow-x-clip text-ink pb-28 md:pb-12 selection:bg-brand selection:text-white">
       <Toast toast={toast} />
       {userPrefs.showStickers !== false && <FloatingStickerLayer />}
       {userPrefs.showMascot !== false && (

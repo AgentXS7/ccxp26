@@ -163,7 +163,7 @@ export function AdminRoteiroSection({
             <h3 className="text-base font-bold text-white">
               Adicionar Nova Parada ao Roteiro Oficial
             </h3>
-            <p className="text-xs text-[#9BA3C2]">
+            <p className="text-xs text-ink-muted">
               Escolha um lugar do Explorar para puxar foto, ficha e dicas automaticamente — ou preencha manualmente abaixo.
             </p>
           </div>
@@ -172,7 +172,7 @@ export function AdminRoteiroSection({
             {/* Seletor rápido de lugar do Explorar */}
             <div className="rounded-2xl hoyo-card-inner p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#E5B869] flex items-center gap-1.5">
+                <span className="text-xs font-bold text-gold flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5" />
                   Puxar do Explorar (opcional • {activeAttractions.length} lugares)
                 </span>
@@ -182,7 +182,7 @@ export function AdminRoteiroSection({
                     onClick={() =>
                       setNewStopForm((prev) => ({ ...prev, attractionId: '' }))
                     }
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9BA3C2] hover:text-white"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-ink-muted hover:text-white"
                   >
                     <X className="w-3 h-3" /> Desvincular lugar
                   </button>
@@ -208,19 +208,19 @@ export function AdminRoteiroSection({
               )}
 
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-[#8F97B8] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={placeQuery}
                   onChange={(e) => setPlaceQuery(e.target.value)}
                   placeholder="Buscar no Explorar (nome, bairro ou categoria)..."
-                  className="w-full bg-[#14192D] border border-[#8596D6]/20 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-[#657EF8]"
+                  className="w-full bg-surface border border-tint/20 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-brand"
                 />
               </div>
 
               <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
                 {filteredAttractions.length === 0 ? (
-                  <p className="text-xs text-[#9BA3C2] text-center py-3">
+                  <p className="text-xs text-ink-muted text-center py-3">
                     Nenhum lugar encontrado com esse termo.
                   </p>
                 ) : (
@@ -233,27 +233,27 @@ export function AdminRoteiroSection({
                         onClick={() => handleToggleSelectAttraction(attr)}
                         className={`w-full text-left rounded-xl p-2 border flex items-center gap-2.5 transition ${
                           isSelected
-                            ? 'bg-[#20274A] border-[#E5B869] shadow'
-                            : 'bg-[#14192D]/80 border-[#8596D6]/15 hover:border-[#8596D6]/45'
+                            ? 'bg-raised border-gold shadow'
+                            : 'bg-surface/80 border-tint/15 hover:border-tint/45'
                         }`}
                       >
                         <img
                           src={attr.imageUrl}
                           alt={attr.name}
                           onError={handleImgError}
-                          className="w-10 h-10 rounded-lg object-cover shrink-0 bg-[#0C0F1D]"
+                          className="w-10 h-10 rounded-lg object-cover shrink-0 bg-canvas"
                         />
                         <div className="min-w-0 flex-1">
                           <p className="text-xs font-bold text-white truncate">
                             {attr.name}
                           </p>
-                          <p className="text-[10px] text-[#9BA3C2] truncate flex items-center gap-1">
-                            <MapPin className="w-2.5 h-2.5 shrink-0 text-[#E5B869]" />
+                          <p className="text-[10px] text-ink-muted truncate flex items-center gap-1">
+                            <MapPin className="w-2.5 h-2.5 shrink-0 text-gold" />
                             {attr.category} • {attr.region}
                           </p>
                         </div>
                         {isSelected && (
-                          <Check className="w-4 h-4 text-[#E5B869] shrink-0" />
+                          <Check className="w-4 h-4 text-gold shrink-0" />
                         )}
                       </button>
                     );
@@ -272,7 +272,7 @@ export function AdminRoteiroSection({
                 className="hoyo-card-inner rounded-xl px-3 py-2.5 text-xs text-white"
               >
                 {days.map((d) => (
-                  <option key={d.date} value={d.date} className="bg-[#14192D]">
+                  <option key={d.date} value={d.date} className="bg-surface">
                     {d.shortLabel} ({d.weekday}) — {d.title}
                   </option>
                 ))}
@@ -289,7 +289,7 @@ export function AdminRoteiroSection({
                 className="hoyo-card-inner rounded-xl px-3 py-2.5 text-xs text-white"
               >
                 {SHIFTS.map((s) => (
-                  <option key={s} value={s} className="bg-[#14192D]">
+                  <option key={s} value={s} className="bg-surface">
                     {s}
                   </option>
                 ))}
@@ -312,7 +312,7 @@ export function AdminRoteiroSection({
                   className={`w-full hoyo-card-inner rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none ${
                     !timeValidation.valid
                       ? 'border-[#EC6B6B] focus:border-[#EC6B6B]'
-                      : 'focus:border-[#657EF8]'
+                      : 'focus:border-brand'
                   }`}
                 />
                 {!timeValidation.valid ? (
@@ -363,12 +363,12 @@ export function AdminRoteiroSection({
             />
 
             {sameAttractionWarnings.length > 0 && (
-              <div className="rounded-2xl bg-[#E5B869]/12 border border-[#E5B869]/45 p-3 text-xs text-[#FCE7BE] space-y-1">
-                <p className="font-bold flex items-center gap-1.5 text-[#F6D794]">
+              <div className="rounded-2xl bg-gold/12 border border-gold/45 p-3 text-xs text-gold-pale space-y-1">
+                <p className="font-bold flex items-center gap-1.5 text-gold-light">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                   Esta atração já está no roteiro oficial!
                 </p>
-                <ul className="space-y-0.5 text-[11px] text-[#FCE7BE]/90 pl-5 list-disc">
+                <ul className="space-y-0.5 text-[11px] text-gold-pale/90 pl-5 list-disc">
                   {sameAttractionWarnings.map((match) => (
                     <li key={match.id}>
                       <strong>{formatDayShort(match.dayDate)}</strong>
@@ -401,7 +401,7 @@ export function AdminRoteiroSection({
               disabled={!newStopForm.title.trim() || !timeValidation.valid}
               className={`font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 disabled:opacity-45 disabled:cursor-not-allowed transition ${
                 hasWarnings
-                  ? 'bg-[#E5B869] hover:bg-[#f0c77c] text-[#14192D]'
+                  ? 'bg-gold hover:bg-gold-light text-surface'
                   : 'hoyo-accent-btn'
               }`}
             >
@@ -417,11 +417,11 @@ export function AdminRoteiroSection({
       <div
         className={
           isAdminAuthenticated
-            ? 'pt-4 border-t border-[#8596D6]/15 space-y-2'
+            ? 'pt-4 border-t border-tint/15 space-y-2'
             : 'space-y-2'
         }
       >
-        <p className="text-xs font-bold text-[#9BA3C2]">
+        <p className="text-xs font-bold text-ink-muted">
           Paradas cadastradas no cronograma ({sortedStops.length})
         </p>
         <div className="max-h-96 overflow-y-auto space-y-2 pr-1">
@@ -440,11 +440,11 @@ export function AdminRoteiroSection({
                       src={linked.imageUrl}
                       alt=""
                       onError={handleImgError}
-                      className="w-8 h-8 rounded-lg object-cover shrink-0 bg-[#0C0F1D]"
+                      className="w-8 h-8 rounded-lg object-cover shrink-0 bg-canvas"
                     />
                   )}
                   <div className="min-w-0">
-                    <span className="text-[#8CA0FF] font-bold">
+                    <span className="text-brand-light font-bold">
                       {s.dayDate.slice(8, 10)}/12 • {s.timeLabel} •{' '}
                     </span>
                     <span className="text-white font-semibold">{s.title}</span>

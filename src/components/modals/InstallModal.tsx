@@ -31,7 +31,7 @@ export function InstallModal({
               <img
                 src={appIconUrl}
                 alt="Ícone SP 2026"
-                className="w-14 h-14 rounded-2xl border border-[#E5B869]/40 shadow-xl shrink-0"
+                className="w-14 h-14 rounded-2xl border border-gold/40 shadow-xl shrink-0"
               />
             ) : (
               <div className="w-14 h-14 rounded-2xl hoyo-accent-btn flex items-center justify-center text-white font-black text-base shrink-0">
@@ -48,7 +48,7 @@ export function InstallModal({
               >
                 SP 2026 na Tela Inicial
               </h3>
-              <p className="text-xs text-[#9BA3C2]">
+              <p className="text-xs text-ink-muted">
                 Abre em tela cheia, sem barra de endereço!
               </p>
             </div>
@@ -58,7 +58,7 @@ export function InstallModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="text-[#9BA3C2] hover:text-white p-1.5 rounded-xl bg-[#212847]"
+            className="text-ink-muted hover:text-white p-1.5 rounded-xl bg-chip"
           >
             <X className="w-4 h-4" />
           </button>
@@ -80,12 +80,12 @@ export function InstallModal({
             <p className="font-extrabold text-white flex items-center gap-2">
               <span>🍎</span> iPhone (Safari)
             </p>
-            <ol className="list-decimal list-inside space-y-1.5 text-[#CBD2EC] leading-relaxed">
+            <ol className="list-decimal list-inside space-y-1.5 text-ink-soft leading-relaxed">
               <li>
                 Abra este link no <strong className="text-white">Safari</strong> (se abriu dentro do WhatsApp, toque no ícone do Safari no canto inferior direito).
               </li>
               <li>
-                Toque no botão <strong className="text-[#8CA0FF]">Compartilhar</strong> (quadrado com seta para cima na barra inferior).
+                Toque no botão <strong className="text-brand-light">Compartilhar</strong> (quadrado com seta para cima na barra inferior).
               </li>
               <li>
                 Role para baixo e toque em{' '}
@@ -99,7 +99,7 @@ export function InstallModal({
             <p className="font-extrabold text-white flex items-center gap-2">
               <span>🤖</span> Android (Chrome / Samsung Internet)
             </p>
-            <ol className="list-decimal list-inside space-y-1.5 text-[#CBD2EC] leading-relaxed">
+            <ol className="list-decimal list-inside space-y-1.5 text-ink-soft leading-relaxed">
               <li>
                 Toque nos <strong className="text-white">3 pontinhos (⋮)</strong> no canto superior direito do navegador.
               </li>
@@ -114,7 +114,7 @@ export function InstallModal({
         <button
           type="button"
           onClick={onClose}
-          className="w-full bg-[#212847] hover:bg-[#2B3359] text-[#EEF1FA] font-bold text-xs py-3 rounded-xl transition"
+          className="w-full bg-chip hover:bg-line text-ink font-bold text-xs py-3 rounded-xl transition"
         >
           Entendi
         </button>

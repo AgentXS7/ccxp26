@@ -1,74 +1,253 @@
 @import "tailwindcss";
 
+/*
+ * Sistema de temas: as classes do app usam tokens (bg-surface, text-ink-muted, text-gold...)
+ * que apontam para variáveis --sp-*. Cada tema troca só as variáveis, e o app inteiro muda.
+ * Ao criar componentes novos, prefira esses tokens em vez de hex fixo (ex: text-[#9BA3C2]).
+ */
+@theme inline {
+  --color-canvas: var(--sp-canvas);
+  --color-surface: var(--sp-surface);
+  --color-surface-2: var(--sp-surface-2);
+  --color-elevated: var(--sp-elevated);
+  --color-raised: var(--sp-raised);
+  --color-chip: var(--sp-chip);
+  --color-line: var(--sp-line);
+  --color-ink: var(--sp-ink);
+  --color-ink-soft: var(--sp-ink-soft);
+  --color-ink-muted: var(--sp-ink-muted);
+  --color-tint: var(--sp-tint);
+  --color-brand: var(--brand-accent);
+  --color-brand-light: var(--sp-brand-light);
+  --color-brand-pale: var(--sp-brand-pale);
+  --color-brand-deep: var(--sp-brand-deep);
+  --color-gold: var(--sp-gold);
+  --color-gold-light: var(--sp-gold-light);
+  --color-gold-pale: var(--sp-gold-pale);
+  --color-gold-deep: var(--sp-gold-deep);
+  --color-gold-ink: var(--sp-gold-ink);
+}
+
 @layer base {
+  /* Padrão: Expresso Astral (valores idênticos ao visual original) */
   :root {
     color-scheme: dark;
-    --bg-canvas: #0c0f1d;
-    --bg-surface: #14192d;
-    --bg-elevated: #1c223b;
+
+    --sp-canvas: #0c0f1d;
+    --sp-surface: #14192d;
+    --sp-surface-2: #171c33;
+    --sp-elevated: #1c223b;
+    --sp-raised: #1f2644;
+    --sp-chip: #212847;
+    --sp-line: #2b3359;
+    --sp-ink: #eef1fa;
+    --sp-ink-soft: #cbd2ec;
+    --sp-ink-muted: #9ba3c2;
+    --sp-tint: #8596d6;
+    --sp-brand-light: #8ca0ff;
+    --sp-brand-pale: #cad4ff;
+    --sp-brand-deep: #3b4fb8;
+    --sp-gold: #e5b869;
+    --sp-gold-light: #f6d794;
+    --sp-gold-pale: #fce7be;
+    --sp-gold-deep: #b8822f;
+    --sp-gold-ink: #261d0d;
+
+    --bg-canvas: var(--sp-canvas);
+    --bg-surface: var(--sp-surface);
+    --bg-elevated: var(--sp-elevated);
     --border-subtle: rgba(133, 150, 214, 0.16);
     --border-gold: rgba(229, 184, 105, 0.34);
 
-    /* Tokens personalizáveis pelo usuário (padrão: Expresso Astral) */
     --brand-accent: #657ef8;
     --brand-accent-hover: #798ffa;
     --brand-accent-soft: rgba(101, 126, 248, 0.15);
     --brand-accent-border: rgba(101, 126, 248, 0.42);
-    --brand-gold: #e5b869;
+    --brand-gold: var(--sp-gold);
     --brand-teal: #47c5b8;
+    --sp-pill-ink: #e9edff;
     --bg-glow-1: rgba(101, 126, 248, 0.15);
     --bg-glow-2: rgba(229, 184, 105, 0.08);
+
+    --card-from: rgba(25, 31, 56, 0.94);
+    --card-to: rgba(20, 25, 45, 0.98);
+    --card-inner: rgba(12, 15, 29, 0.72);
+    --card-inner-border: rgba(133, 150, 214, 0.14);
+    --dialog-from: #191f38;
+    --dialog-to: #13172b;
+    --backdrop: rgba(6, 8, 18, 0.78);
+    --shadow-deep: rgba(4, 6, 16, 0.72);
+    --pattern: radial-gradient(rgba(163, 180, 255, 0.09) 1px, transparent 1px);
+    --pattern-size: 26px 26px;
   }
 
+  /* Qualquer tema não-padrão deriva cards, bordas e diálogos da própria paleta */
+  [data-theme] {
+    --sp-pill-ink: var(--sp-ink);
+    --border-subtle: color-mix(in srgb, var(--sp-tint) 18%, transparent);
+    --border-gold: color-mix(in srgb, var(--sp-gold) 36%, transparent);
+    --brand-accent-soft: color-mix(in srgb, var(--brand-accent) 16%, transparent);
+    --brand-accent-border: color-mix(in srgb, var(--brand-accent) 45%, transparent);
+    --bg-glow-1: color-mix(in srgb, var(--brand-accent) 15%, transparent);
+    --bg-glow-2: color-mix(in srgb, var(--sp-gold) 8%, transparent);
+    --card-from: color-mix(in srgb, var(--sp-elevated) 94%, transparent);
+    --card-to: color-mix(in srgb, var(--sp-surface) 98%, transparent);
+    --card-inner: color-mix(in srgb, var(--sp-canvas) 72%, transparent);
+    --card-inner-border: color-mix(in srgb, var(--sp-tint) 15%, transparent);
+    --dialog-from: var(--sp-elevated);
+    --dialog-to: var(--sp-surface);
+    --backdrop: color-mix(in srgb, var(--sp-canvas) 82%, transparent);
+    --shadow-deep: color-mix(in srgb, var(--sp-canvas) 80%, black);
+    --pattern: radial-gradient(color-mix(in srgb, var(--sp-tint) 12%, transparent) 1px, transparent 1px);
+  }
+
+  /* Cajado da Elfa — Frieren: noite de pergaminho, dourado arcano e magia verde-menta */
   [data-theme="geo"] {
-    --brand-accent: #dfa94a;
-    --brand-accent-hover: #ebb95e;
-    --brand-accent-soft: rgba(223, 169, 74, 0.16);
-    --brand-accent-border: rgba(223, 169, 74, 0.45);
-    --bg-glow-1: rgba(223, 169, 74, 0.14);
-    --bg-glow-2: rgba(71, 197, 184, 0.07);
+    --sp-canvas: #110f0b;
+    --sp-surface: #1a1711;
+    --sp-surface-2: #1e1a13;
+    --sp-elevated: #242017;
+    --sp-raised: #29241a;
+    --sp-chip: #2e281d;
+    --sp-line: #3e3626;
+    --sp-ink: #f5efe1;
+    --sp-ink-soft: #dacfb6;
+    --sp-ink-muted: #a99d84;
+    --sp-tint: #c4a774;
+    --brand-accent: #c98d26;
+    --brand-accent-hover: #da9c33;
+    --sp-brand-light: #ecc47c;
+    --sp-brand-pale: #f6e3ba;
+    --sp-brand-deep: #9a6f22;
+    --sp-gold: #8fd6bd;
+    --sp-gold-light: #b8e8d6;
+    --sp-gold-pale: #def5ec;
+    --sp-gold-deep: #4f9c82;
+    --sp-gold-ink: #0f231c;
+    --pattern: radial-gradient(color-mix(in srgb, #f6e3ba 10%, transparent) 1px, transparent 1.4px);
+    --pattern-size: 34px 34px;
   }
 
+  /* Brisa de Hyrule — Zelda: azul-petróleo Sheikah com dourado Triforce */
   [data-theme="anemo"] {
-    --brand-accent: #3dc6b5;
-    --brand-accent-hover: #53d6c5;
-    --brand-accent-soft: rgba(61, 198, 181, 0.16);
-    --brand-accent-border: rgba(61, 198, 181, 0.45);
-    --bg-glow-1: rgba(61, 198, 181, 0.14);
-    --bg-glow-2: rgba(229, 184, 105, 0.07);
+    --sp-canvas: #071312;
+    --sp-surface: #0d1c1b;
+    --sp-surface-2: #10211f;
+    --sp-elevated: #132725;
+    --sp-raised: #162d2a;
+    --sp-chip: #19322f;
+    --sp-line: #24443f;
+    --sp-ink: #e8f7f4;
+    --sp-ink-soft: #bfdcd6;
+    --sp-ink-muted: #8cada6;
+    --sp-tint: #6bb7ab;
+    --brand-accent: #1fa392;
+    --brand-accent-hover: #28b5a3;
+    --sp-brand-light: #7fe0d3;
+    --sp-brand-pale: #c4f2eb;
+    --sp-brand-deep: #1f8577;
+    --sp-gold: #e8c15a;
+    --sp-gold-light: #f4d88c;
+    --sp-gold-pale: #fbebc2;
+    --sp-gold-deep: #a9832a;
+    --sp-gold-ink: #231b08;
+    --pattern:
+      linear-gradient(30deg, color-mix(in srgb, var(--sp-tint) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(150deg, color-mix(in srgb, var(--sp-tint) 7%, transparent) 1px, transparent 1px);
+    --pattern-size: 40px 23px, 40px 23px;
   }
 
+  /* Phantom Thieves — Persona: preto e vermelho rebelde com amarelo de cartão de visita */
   [data-theme="pyro"] {
-    --brand-accent: #ec6b6b;
-    --brand-accent-hover: #f57e7e;
-    --brand-accent-soft: rgba(236, 107, 107, 0.16);
-    --brand-accent-border: rgba(236, 107, 107, 0.45);
-    --bg-glow-1: rgba(236, 107, 107, 0.14);
-    --bg-glow-2: rgba(229, 184, 105, 0.07);
+    --sp-canvas: #0c0707;
+    --sp-surface: #160d0e;
+    --sp-surface-2: #1a0f10;
+    --sp-elevated: #201213;
+    --sp-raised: #261516;
+    --sp-chip: #2b181a;
+    --sp-line: #3f2225;
+    --sp-ink: #fbeeee;
+    --sp-ink-soft: #e4c7c7;
+    --sp-ink-muted: #b39495;
+    --sp-tint: #c97a7d;
+    --brand-accent: #de3745;
+    --brand-accent-hover: #eb4b59;
+    --sp-brand-light: #ff8a92;
+    --sp-brand-pale: #ffd1d4;
+    --sp-brand-deep: #a3202b;
+    --sp-gold: #f5dc5a;
+    --sp-gold-light: #f9ea95;
+    --sp-gold-pale: #fdf5cc;
+    --sp-gold-deep: #b39a1e;
+    --sp-gold-ink: #221d06;
+    --pattern: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--brand-accent) 6%, transparent) 0 2px,
+      transparent 2px 16px
+    );
+    --pattern-size: auto;
   }
 
+  /* Neo Tokyo Arcade — Cyber: violeta neon com ciano de fliperama */
   [data-theme="electro"] {
-    --brand-accent: #a77bff;
-    --brand-accent-hover: #b994ff;
-    --brand-accent-soft: rgba(167, 123, 255, 0.16);
-    --brand-accent-border: rgba(167, 123, 255, 0.45);
-    --bg-glow-1: rgba(167, 123, 255, 0.16);
-    --bg-glow-2: rgba(71, 197, 184, 0.08);
+    --sp-canvas: #0a0815;
+    --sp-surface: #120e23;
+    --sp-surface-2: #151129;
+    --sp-elevated: #1a1531;
+    --sp-raised: #1f1837;
+    --sp-chip: #231b3e;
+    --sp-line: #332755;
+    --sp-ink: #f1ecff;
+    --sp-ink-soft: #cfc4ee;
+    --sp-ink-muted: #9b90c2;
+    --sp-tint: #9580d6;
+    --brand-accent: #8b5cf6;
+    --brand-accent-hover: #9d73f8;
+    --sp-brand-light: #c5a6ff;
+    --sp-brand-pale: #e3d5ff;
+    --sp-brand-deep: #6b42c4;
+    --sp-gold: #4fe3ec;
+    --sp-gold-light: #93f0f5;
+    --sp-gold-pale: #cffafc;
+    --sp-gold-deep: #1f9aa3;
+    --sp-gold-ink: #072128;
+    --pattern:
+      linear-gradient(color-mix(in srgb, var(--sp-tint) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--sp-tint) 8%, transparent) 1px, transparent 1px);
+    --pattern-size: 32px 32px, 32px 32px;
   }
 
+  /* Pétala de Shibuya — Lo-Fi: ameixa noturna, rosa sakura e pêssego */
   [data-theme="sakura"] {
-    --brand-accent: #f082b2;
-    --brand-accent-hover: #f79ac3;
-    --brand-accent-soft: rgba(240, 130, 178, 0.16);
-    --brand-accent-border: rgba(240, 130, 178, 0.45);
-    --bg-glow-1: rgba(240, 130, 178, 0.15);
-    --bg-glow-2: rgba(101, 126, 248, 0.09);
+    --sp-canvas: #120a11;
+    --sp-surface: #1c101a;
+    --sp-surface-2: #20121e;
+    --sp-elevated: #261624;
+    --sp-raised: #2c1929;
+    --sp-chip: #311c2e;
+    --sp-line: #46293f;
+    --sp-ink: #fceef5;
+    --sp-ink-soft: #e7c9d9;
+    --sp-ink-muted: #b796a9;
+    --sp-tint: #d08cb0;
+    --brand-accent: #d9538f;
+    --brand-accent-hover: #e666a0;
+    --sp-brand-light: #f7a9cb;
+    --sp-brand-pale: #fcd8e8;
+    --sp-brand-deep: #b5487a;
+    --sp-gold: #ffc29f;
+    --sp-gold-light: #ffd8c2;
+    --sp-gold-pale: #ffece1;
+    --sp-gold-deep: #c47f57;
+    --sp-gold-ink: #2a170e;
+    --pattern: radial-gradient(color-mix(in srgb, var(--brand-accent) 13%, transparent) 1.5px, transparent 2px);
+    --pattern-size: 30px 30px;
   }
 
   html {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background-color: var(--bg-canvas);
-    color: #eef1fa;
+    color: var(--sp-ink);
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
     overflow-x: clip;
@@ -83,8 +262,8 @@
     background-image:
       radial-gradient(900px 420px at 85% -10%, var(--bg-glow-1), transparent 65%),
       radial-gradient(700px 360px at 10% 15%, var(--bg-glow-2), transparent 60%),
-      radial-gradient(rgba(163, 180, 255, 0.09) 1px, transparent 1px);
-    background-size: auto, auto, 26px 26px;
+      var(--pattern);
+    background-size: auto, auto, var(--pattern-size);
     background-attachment: fixed;
     accent-color: var(--brand-accent);
   }
@@ -101,14 +280,14 @@
 
 /* Cards e ornamentos sutis estilo HoYoLAB / Diário de Viagem */
 .hoyo-card {
-  background: linear-gradient(180deg, rgba(25, 31, 56, 0.94) 0%, rgba(20, 25, 45, 0.98) 100%);
+  background: linear-gradient(180deg, var(--card-from) 0%, var(--card-to) 100%);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 10px 30px -12px rgba(4, 6, 16, 0.72);
+  box-shadow: 0 10px 30px -12px var(--shadow-deep);
 }
 
 .hoyo-card-inner {
-  background: rgba(12, 15, 29, 0.72);
-  border: 1px solid rgba(133, 150, 214, 0.14);
+  background: var(--card-inner);
+  border: 1px solid var(--card-inner-border);
 }
 
 .hoyo-gold-hairline {
@@ -128,9 +307,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(229, 184, 105, 0.65),
+    color-mix(in srgb, var(--sp-gold) 65%, transparent),
     var(--brand-accent),
-    rgba(229, 184, 105, 0.65),
+    color-mix(in srgb, var(--sp-gold) 65%, transparent),
     transparent
   );
   pointer-events: none;
@@ -182,9 +361,9 @@
 
 .mascot-frame {
   padding: 3px;
-  background: conic-gradient(from 140deg, #e5b869, var(--brand-accent), #47c5b8, #e5b869);
+  background: conic-gradient(from 140deg, var(--sp-gold), var(--brand-accent), #47c5b8, var(--sp-gold));
   box-shadow:
-    0 0 0 3px #0c0f1d,
+    0 0 0 3px var(--sp-canvas),
     0 12px 28px -8px rgba(0, 0, 0, 0.8),
     0 0 22px -4px var(--brand-accent);
 }
@@ -203,7 +382,7 @@
 }
 
 .road-dashes {
-  background-image: linear-gradient(90deg, #e5b869 0 14px, transparent 14px 26px);
+  background-image: linear-gradient(90deg, var(--sp-gold) 0 14px, transparent 14px 26px);
   background-size: 26px 2px;
 }
 
@@ -229,6 +408,9 @@
   background-color: var(--brand-accent);
   color: #ffffff;
 }
+[data-theme] .hoyo-accent-btn {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
 .hoyo-accent-btn:hover {
   background-color: var(--brand-accent-hover);
 }
@@ -236,7 +418,7 @@
 .hoyo-accent-pill {
   background-color: var(--brand-accent-soft);
   border-color: var(--brand-accent-border);
-  color: #e9edff;
+  color: var(--sp-pill-ink);
 }
 
 /* Native <dialog> modal styling & scroll containment (Modern Web Guidance) */
@@ -244,12 +426,12 @@ dialog.hoyo-dialog {
   margin: auto;
   padding: 0;
   border: 1px solid var(--border-subtle);
-  background: linear-gradient(180deg, #191f38 0%, #13172b 100%);
-  color: #eef1fa;
+  background: linear-gradient(180deg, var(--dialog-from) 0%, var(--dialog-to) 100%);
+  color: var(--sp-ink);
   max-height: 90dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  box-shadow: 0 24px 60px rgba(4, 6, 16, 0.88);
+  box-shadow: 0 24px 60px var(--shadow-deep);
 }
 
 dialog.hoyo-dialog:modal {
@@ -257,7 +439,8 @@ dialog.hoyo-dialog:modal {
 }
 
 dialog.hoyo-dialog::backdrop {
-  background-color: rgba(6, 8, 18, 0.78);
+  /* fallback: browsers antigos não herdam variáveis no ::backdrop */
+  background-color: var(--backdrop, rgba(6, 8, 18, 0.78));
   backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;

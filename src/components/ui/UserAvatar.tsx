@@ -10,8 +10,8 @@ interface UserAvatarProps {
 }
 
 const AVATAR_GRADIENTS = [
-  'from-[#657EF8] to-[#3B4FB8]',
-  'from-[#E5B869] to-[#B07E28]',
+  'from-brand to-brand-deep',
+  'from-gold to-gold-deep',
   'from-[#47C5B8] to-[#24857C]',
   'from-[#EC6B6B] to-[#AD3B4D]',
   'from-[#A77BFF] to-[#6B42C4]',
@@ -64,7 +64,7 @@ export function UserAvatar({
   return (
     <span
       aria-hidden="true"
-      className={`${sizeClass} rounded-full bg-[#212847] text-[#9BA3C2] inline-flex items-center justify-center shrink-0 border border-[#8596D6]/30 ${className}`}
+      className={`${sizeClass} rounded-full bg-chip text-ink-muted inline-flex items-center justify-center shrink-0 border border-tint/30 ${className}`}
     >
       <User className="w-[62%] h-[62%]" />
     </span>

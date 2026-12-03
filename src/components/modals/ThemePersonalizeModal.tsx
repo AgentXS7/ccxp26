@@ -36,18 +36,18 @@ export function ThemePersonalizeModal({
               id="themeDialogTitle"
               className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2"
             >
-              <Palette className="w-5 h-5 text-[#E5B869] shrink-0" />
+              <Palette className="w-5 h-5 text-gold shrink-0" />
               <span className="truncate">Personalizar App no Celular</span>
             </h3>
-            <p className="text-xs text-[#9BA3C2]">
-              Tema e preferências visuais ficam salvos só no seu aparelho.
+            <p className="text-xs text-ink-muted">
+              Tema e preferências visuais ficam salvos só no seu aparelho. O tema muda as cores do app inteiro.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="text-[#9BA3C2] hover:text-white p-1.5 rounded-xl bg-[#212847] shrink-0"
+            className="text-ink-muted hover:text-white p-1.5 rounded-xl bg-chip shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -66,7 +66,7 @@ export function ThemePersonalizeModal({
               <p className="text-xs font-bold text-white truncate">
                 {voterName.trim() ? voterName : 'Nome ainda não definido'}
               </p>
-              <p className="text-[11px] text-[#9BA3C2] truncate">
+              <p className="text-[11px] text-ink-muted truncate">
                 Foto de perfil (visível ao grupo) e nome
               </p>
             </div>
@@ -85,8 +85,8 @@ export function ThemePersonalizeModal({
 
         {/* Paleta estilo Anime & Jogos */}
         <div className="space-y-2">
-          <span className="text-xs font-bold text-[#CBD2EC] flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#E5B869]" />
+          <span className="text-xs font-bold text-ink-soft flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
             Tema de Anime &amp; Jogos
           </span>
           <div className="grid grid-cols-2 gap-2.5">
@@ -99,25 +99,35 @@ export function ThemePersonalizeModal({
                   onClick={() => setPrefs((p) => ({ ...p, themePreset: preset.id }))}
                   className={`p-3 rounded-2xl border text-left transition flex items-center justify-between gap-2 ${
                     selected
-                      ? 'bg-[#20274A] border-[#E5B869]/70 shadow'
-                      : 'hoyo-card-inner hover:border-[#8596D6]/40'
+                      ? 'bg-raised border-gold/70 shadow'
+                      : 'hoyo-card-inner hover:border-tint/40'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className="w-6 h-6 rounded-lg shrink-0 border border-white/25"
-                      style={{ backgroundColor: preset.swatch }}
-                    />
+                      aria-hidden="true"
+                      className="relative w-7 h-7 rounded-lg shrink-0 border border-white/25 overflow-hidden"
+                      style={{ backgroundColor: preset.statusBar }}
+                    >
+                      <span
+                        className="absolute left-1 top-1 w-3.5 h-3.5 rounded-full"
+                        style={{ backgroundColor: preset.swatch }}
+                      />
+                      <span
+                        className="absolute right-1 bottom-1 w-2.5 h-2.5 rounded-full"
+                        style={{ backgroundColor: preset.highlight }}
+                      />
+                    </span>
                     <div className="min-w-0">
                       <span className="block text-xs font-bold text-white truncate">
                         {preset.label}
                       </span>
-                      <span className="block text-[10px] text-[#9BA3C2] truncate">
+                      <span className="block text-[10px] text-ink-muted truncate">
                         {preset.subtitle}
                       </span>
                     </div>
                   </div>
-                  {selected && <Check className="w-4 h-4 text-[#E5B869] shrink-0" />}
+                  {selected && <Check className="w-4 h-4 text-gold shrink-0" />}
                 </button>
               );
             })}
@@ -135,13 +145,13 @@ export function ThemePersonalizeModal({
             />
             <div>
               <span className="block text-xs font-bold text-white">Modo Diversão</span>
-              <span className="block text-[11px] text-[#9BA3C2]">
+              <span className="block text-[11px] text-ink-muted">
                 Mascotes Lumi, Kenji e Mochi com dicas + adesivos gamer flutuando.
               </span>
             </div>
           </div>
           <label className="flex items-center justify-between gap-3 cursor-pointer">
-            <span className="text-xs text-[#CBD2EC]">Mostrar mascote no cantinho</span>
+            <span className="text-xs text-ink-soft">Mostrar mascote no cantinho</span>
             <input
               type="checkbox"
               checked={prefs.showMascot !== false}
@@ -150,7 +160,7 @@ export function ThemePersonalizeModal({
             />
           </label>
           <label className="flex items-center justify-between gap-3 cursor-pointer">
-            <span className="text-xs text-[#CBD2EC]">Adesivos flutuando no fundo</span>
+            <span className="text-xs text-ink-soft">Adesivos flutuando no fundo</span>
             <input
               type="checkbox"
               checked={prefs.showStickers !== false}
@@ -166,7 +176,7 @@ export function ThemePersonalizeModal({
             <span className="block text-xs font-bold text-white">
               Modo Lista Compacta no Celular
             </span>
-            <span className="block text-[11px] text-[#9BA3C2]">
+            <span className="block text-[11px] text-ink-muted">
               Oculta fotos dos cards no Roteiro e reduz altura no Explorar para ver mais itens de uma vez.
             </span>
           </div>

@@ -18,12 +18,12 @@ export function ControllerSticker({ className = 'w-12 h-12' }: StickerProps) {
       />
       <path
         d="M19 21h26c6.5 0 10.5 5 11.3 12.5l.9 8.2c.3 3-3 4.4-5 2l-5.6-6.7H17.4l-5.6 6.7c-2 2.4-5.3 1-5-2l.9-8.2C8.5 26 12.5 21 19 21Z"
-        fill="#657EF8"
+        fill="var(--brand-accent)"
       />
       <path d="M17 27h4v4h4v4h-4v4h-4v-4h-4v-4h4v-4Z" fill="#F5F2FF" />
       <circle cx="45" cy="29" r="2.6" fill="#EC6B6B" />
       <circle cx="50" cy="34" r="2.6" fill="#47C5B8" />
-      <circle cx="40" cy="34" r="2.6" fill="#E5B869" />
+      <circle cx="40" cy="34" r="2.6" fill="var(--sp-gold)" />
       <circle cx="45" cy="39" r="2.6" fill="#B39CFF" />
       <rect x="28" y="27" width="8" height="2.4" rx="1.2" fill="#C9D3FF" />
     </svg>
@@ -86,10 +86,10 @@ export function SpaceshipSticker({ className = 'w-12 h-10' }: StickerProps) {
       {/* Corpo principal */}
       <path
         d="M18 18h33c7.5 0 14.5 3 17.5 6-3 3-10 6-17.5 6H18c-1.5-2-1.5-10 0-12Z"
-        fill="#657EF8"
+        fill="var(--brand-accent)"
       />
       {/* Faixa dourada */}
-      <path d="M20 24h43" stroke="#E5B869" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M20 24h43" stroke="var(--sp-gold)" strokeWidth="2.2" strokeLinecap="round" />
       {/* Janela / cabine */}
       <ellipse cx="47" cy="24" rx="6.5" ry="4" fill="#BFD7FF" stroke="#14192D" strokeWidth="1.4" />
       <ellipse cx="48.5" cy="22.8" rx="2.5" ry="1.2" fill="#FFFFFF" />

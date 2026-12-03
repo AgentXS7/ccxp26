@@ -164,7 +164,7 @@ export function AdminTab({
             className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
               isAdminAuthenticated
                 ? 'bg-[#47C5B8]/18 border-[#47C5B8]/40 text-[#8AE5DB]'
-                : 'bg-[#E5B869]/15 border-[#E5B869]/35 text-[#F6D794]'
+                : 'bg-gold/15 border-gold/35 text-gold-light'
             }`}
           >
             {isAdminAuthenticated ? (
@@ -180,7 +180,7 @@ export function AdminTab({
                 className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
                   isAdminAuthenticated
                     ? 'bg-[#47C5B8]/15 text-[#8AE5DB] border-[#47C5B8]/35'
-                    : 'bg-[#E5B869]/15 text-[#F6D794] border-[#E5B869]/35'
+                    : 'bg-gold/15 text-gold-light border-gold/35'
                 }`}
               >
                 {isAdminAuthenticated
@@ -188,7 +188,7 @@ export function AdminTab({
                   : 'Modo Visualização (Somente Leitura)'}
               </span>
             </div>
-            <p className="text-xs text-[#9BA3C2] mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               {isAdminAuthenticated
                 ? 'Você pode editar valores, alterar status de reservas e adicionar paradas.'
                 : 'Todo o grupo pode acompanhar reservas, votos e valores. Apenas o organizador altera dados com o PIN.'}
@@ -203,10 +203,10 @@ export function AdminTab({
                 syncStatus === 'synced'
                   ? 'bg-[#47C5B8]/15 border-[#47C5B8]/40 text-[#8AE5DB]'
                   : syncStatus === 'syncing'
-                  ? 'bg-[#657EF8]/15 border-[#657EF8]/40 text-[#B8C5FF]'
+                  ? 'bg-brand/15 border-brand/40 text-brand-pale'
                   : syncStatus === 'error'
                   ? 'bg-[#EC6B6B]/15 border-[#EC6B6B]/40 text-[#FFD0D0]'
-                  : 'bg-[#212847] border-[#8596D6]/25 text-[#CBD2EC]'
+                  : 'bg-chip border-tint/25 text-ink-soft'
               }`}
             >
               {syncStatus === 'synced'
@@ -228,7 +228,7 @@ export function AdminTab({
             <button
               type="button"
               onClick={() => setIsAdminAuthenticated(false)}
-              className="text-xs font-semibold text-[#CBD2EC] hover:text-white bg-[#212847] px-3.5 py-2 rounded-xl flex items-center gap-1.5 border border-[#8596D6]/20"
+              className="text-xs font-semibold text-ink-soft hover:text-white bg-chip px-3.5 py-2 rounded-xl flex items-center gap-1.5 border border-tint/20"
             >
               <Lock className="w-3.5 h-3.5" /> Voltar p/ Somente Leitura
             </button>
@@ -246,7 +246,7 @@ export function AdminTab({
               className={`w-36 hoyo-card-inner rounded-xl px-3 py-2 text-xs text-white focus:outline-none ${
                 pinError
                   ? 'border-[#EC6B6B] placeholder:text-[#F7A3A3]'
-                  : 'focus:border-[#657EF8]'
+                  : 'focus:border-brand'
               }`}
             />
             <button
@@ -283,7 +283,7 @@ export function AdminTab({
             className={`text-xs font-bold px-3.5 py-2 rounded-xl transition ${
               adminSection === sub.key
                 ? 'hoyo-accent-btn'
-                : 'hoyo-card text-[#9BA3C2] hover:text-white'
+                : 'hoyo-card text-ink-muted hover:text-white'
             }`}
           >
             {sub.label}
@@ -306,7 +306,7 @@ export function AdminTab({
             </div>
 
             {placeLikes.length === 0 ? (
-              <p className="text-xs text-[#9BA3C2] py-2">
+              <p className="text-xs text-ink-muted py-2">
                 Nenhuma curtida registrada ainda. Abra a aba Explorar e clique em{' '}
                 <AnimeHeartIcon className="w-3.5 h-3.5" /> nos lugares favoritos!
               </p>
@@ -363,7 +363,7 @@ export function AdminTab({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-bold text-white flex items-center gap-1.5 flex-wrap">
                 <span>Placar de Votos nas Atrações</span>
-                <span className="inline-flex items-center gap-1 text-xs font-normal text-[#9BA3C2]">
+                <span className="inline-flex items-center gap-1 text-xs font-normal text-ink-muted">
                   (<AnimeLikeIcon className="w-3.5 h-3.5" /> Sim / <AnimeDislikeIcon className="w-3.5 h-3.5" /> Não)
                 </span>
               </h3>
@@ -378,7 +378,7 @@ export function AdminTab({
             </div>
 
             {stopVotes.length === 0 ? (
-              <p className="text-xs text-[#9BA3C2] py-2">
+              <p className="text-xs text-ink-muted py-2">
                 Nenhum voto registrado nas atrações ainda. Abra a aba Roteiro para votar com{' '}
                 <AnimeLikeIcon className="w-3.5 h-3.5" /> ou <AnimeDislikeIcon className="w-3.5 h-3.5" />.
               </p>
@@ -400,7 +400,7 @@ export function AdminTab({
                           <span className="text-xs sm:text-sm font-bold text-white">
                             {s.dayDate.slice(8, 10)}/12 • {s.title}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9BA3C2] shrink-0">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-muted shrink-0">
                             <AnimeLikeIcon className="w-3.5 h-3.5" /> {yesList.length} •{' '}
                             <AnimeDislikeIcon className="w-3.5 h-3.5" /> {noList.length}
                           </span>
@@ -429,7 +429,7 @@ export function AdminTab({
                 <h3 className="text-base font-bold text-white">
                   Perfis do Grupo (Max, Allan, Dino, Leandro)
                 </h3>
-                <p className="text-xs text-[#9BA3C2]">
+                <p className="text-xs text-ink-muted">
                   Cada perfil fica travado no aparelho do dono. Se alguém trocar de celular ou esquecer o código, você libera aqui sem apagar nada.
                 </p>
               </div>
@@ -455,13 +455,13 @@ export function AdminTab({
                         <p className="text-xs sm:text-sm font-bold text-white truncate">
                           {member.name}
                         </p>
-                        <p className="text-[11px] text-[#9BA3C2]">
+                        <p className="text-[11px] text-ink-muted">
                           {devicesCount > 0
                             ? `Travado em ${devicesCount} ${devicesCount === 1 ? 'aparelho' : 'aparelhos'}`
                             : 'Disponível (sem aparelho travado)'}
                         </p>
                         {isAdminAuthenticated && cloud?.transferCode && (
-                          <p className="text-[10px] text-[#F6D794] font-mono inline-flex items-center gap-1 mt-0.5">
+                          <p className="text-[10px] text-gold-light font-mono inline-flex items-center gap-1 mt-0.5">
                             <KeyRound className="w-3 h-3" /> Código: {cloud.transferCode}
                           </p>
                         )}
@@ -472,7 +472,7 @@ export function AdminTab({
                       <button
                         type="button"
                         onClick={() => onUnlockMemberDevices(member.id)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-[#E5B869]/15 border border-[#E5B869]/40 text-[#F6D794] hover:bg-[#E5B869]/25 shrink-0 transition"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light hover:bg-gold/25 shrink-0 transition"
                         title="Liberar aparelho (preserva foto, gastos e roteiro)"
                       >
                         <Unlock className="w-3 h-3" />
@@ -497,7 +497,7 @@ export function AdminTab({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#CBD2EC] mb-1">
+                <label className="block text-xs font-semibold text-ink-soft mb-1">
                   Valor Total do Airbnb (04 a 10/12) — R$
                 </label>
                 {isAdminAuthenticated ? (
@@ -516,7 +516,7 @@ export function AdminTab({
                     className="w-full hoyo-card-inner rounded-xl px-3.5 py-2.5 text-sm text-white"
                   />
                 ) : (
-                  <div className="w-full hoyo-card-inner rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#F6D794]">
+                  <div className="w-full hoyo-card-inner rounded-xl px-3.5 py-2.5 text-sm font-bold text-gold-light">
                     {config.airbnbTotalCost !== null
                       ? formatBRL(config.airbnbTotalCost)
                       : 'A confirmar pelo organizador'}
@@ -525,7 +525,7 @@ export function AdminTab({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#CBD2EC] mb-1">
+                <label className="block text-xs font-semibold text-ink-soft mb-1">
                   Aviso da Janela Pouso GRU (23h50) → Check-in (15h)
                 </label>
                 {isAdminAuthenticated ? (
@@ -538,7 +538,7 @@ export function AdminTab({
                     className="w-full hoyo-card-inner rounded-xl px-3.5 py-2.5 text-sm text-white"
                   />
                 ) : (
-                  <div className="w-full hoyo-card-inner rounded-xl px-3.5 py-2.5 text-xs text-[#CBD2EC]">
+                  <div className="w-full hoyo-card-inner rounded-xl px-3.5 py-2.5 text-xs text-ink-soft">
                     {config.arrivalWindowNote}
                   </div>
                 )}
@@ -551,10 +551,10 @@ export function AdminTab({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Car className="w-4 h-4 text-[#E5B869]" />
+                  <Car className="w-4 h-4 text-gold" />
                   Deslocamentos Uber — Base do Grupo ({transportLegs.length})
                 </h3>
-                <p className="text-xs text-[#9BA3C2]">
+                <p className="text-xs text-ink-muted">
                   Valores por carro (a aba Custos divide automaticamente por pessoa; cada amigo também pode ajustar o valor dele).
                 </p>
               </div>
@@ -567,7 +567,7 @@ export function AdminTab({
                   className="rounded-2xl hoyo-card-inner p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold text-[#8CA0FF] uppercase">
+                    <span className="text-[10px] font-bold text-brand-light uppercase">
                       {leg.dayLabel}
                     </span>
                     <p className="text-xs sm:text-sm font-bold text-white">{leg.route}</p>
@@ -578,7 +578,7 @@ export function AdminTab({
 
                   {isAdminAuthenticated ? (
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <label className="flex items-center gap-1 text-[11px] text-[#9BA3C2]">
+                      <label className="flex items-center gap-1 text-[11px] text-ink-muted">
                         <span>Trechos</span>
                         <input
                           type="number"
@@ -590,11 +590,11 @@ export function AdminTab({
                               prev.map((l) => (l.id === leg.id ? { ...l, tripsCount: val } : l))
                             );
                           }}
-                          className="w-16 bg-[#1D2442] border border-[#8596D6]/25 rounded-xl px-2.5 py-1.5 text-xs text-white text-center"
+                          className="w-16 bg-raised border border-tint/25 rounded-xl px-2.5 py-1.5 text-xs text-white text-center"
                         />
                       </label>
 
-                      <label className="flex items-center gap-1 text-[11px] text-[#9BA3C2]">
+                      <label className="flex items-center gap-1 text-[11px] text-ink-muted">
                         <span>Média R$/carro</span>
                         <input
                           type="number"
@@ -615,11 +615,11 @@ export function AdminTab({
                               )
                             );
                           }}
-                          className="w-24 bg-[#1D2442] border border-[#8596D6]/25 rounded-xl px-2.5 py-1.5 text-xs text-white"
+                          className="w-24 bg-raised border border-tint/25 rounded-xl px-2.5 py-1.5 text-xs text-white"
                         />
                       </label>
 
-                      <label className="flex items-center gap-1 text-[11px] text-[#9BA3C2]">
+                      <label className="flex items-center gap-1 text-[11px] text-ink-muted">
                         <span>Dinâmica R$</span>
                         <input
                           type="number"
@@ -632,7 +632,7 @@ export function AdminTab({
                               prev.map((l) => (l.id === leg.id ? { ...l, uberSurge: val } : l))
                             );
                           }}
-                          className="w-24 bg-[#1D2442] border border-[#8596D6]/25 rounded-xl px-2.5 py-1.5 text-xs text-white"
+                          className="w-24 bg-raised border border-tint/25 rounded-xl px-2.5 py-1.5 text-xs text-white"
                         />
                       </label>
 
@@ -657,7 +657,7 @@ export function AdminTab({
                       </button>
                     </div>
                   ) : (
-                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#1D2442] text-white self-start lg:self-center shrink-0">
+                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-raised text-white self-start lg:self-center shrink-0">
                       {leg.tripsCount}x • Média {formatBRL(leg.uberAvg)}/carro • Din.{' '}
                       {formatBRL(leg.uberSurge)}/carro
                     </span>
@@ -669,7 +669,7 @@ export function AdminTab({
             {isAdminAuthenticated && (
               <form
                 onSubmit={onAddTransportLeg}
-                className="pt-4 border-t border-[#8596D6]/15 grid grid-cols-1 sm:grid-cols-5 gap-2.5"
+                className="pt-4 border-t border-tint/15 grid grid-cols-1 sm:grid-cols-5 gap-2.5"
               >
                 <input
                   type="text"
@@ -735,7 +735,7 @@ export function AdminTab({
                   className="rounded-2xl hoyo-card-inner p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div>
-                    <span className="text-[10px] font-bold text-[#8CA0FF] uppercase">
+                    <span className="text-[10px] font-bold text-brand-light uppercase">
                       {item.category}
                     </span>
                     <p className="text-xs sm:text-sm font-bold text-white">{item.name}</p>
@@ -743,7 +743,7 @@ export function AdminTab({
 
                   {isAdminAuthenticated ? (
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-xs text-[#9BA3C2]">R$</span>
+                      <span className="text-xs text-ink-muted">R$</span>
                       <input
                         type="number"
                         step="0.01"
@@ -758,7 +758,7 @@ export function AdminTab({
                           );
                         }}
                         placeholder="A confirmar"
-                        className="w-32 bg-[#1D2442] border border-[#8596D6]/25 rounded-xl px-3 py-1.5 text-xs text-white"
+                        className="w-32 bg-raised border border-tint/25 rounded-xl px-3 py-1.5 text-xs text-white"
                       />
                       <button
                         type="button"
@@ -784,8 +784,8 @@ export function AdminTab({
                     <span
                       className={`text-xs font-extrabold px-2.5 py-1 rounded-lg self-start sm:self-center ${
                         item.amountPerPerson === null
-                          ? 'bg-[#E5B869]/12 text-[#F6D794] border border-[#E5B869]/25'
-                          : 'bg-[#1D2442] text-white'
+                          ? 'bg-gold/12 text-gold-light border border-gold/25'
+                          : 'bg-raised text-white'
                       }`}
                     >
                       {item.amountPerPerson === null
@@ -802,7 +802,7 @@ export function AdminTab({
             {isAdminAuthenticated && (
               <form
                 onSubmit={onAddBudgetItem}
-                className="pt-4 border-t border-[#8596D6]/15 grid grid-cols-1 sm:grid-cols-4 gap-2.5"
+                className="pt-4 border-t border-tint/15 grid grid-cols-1 sm:grid-cols-4 gap-2.5"
               >
                 <select
                   value={newBudgetForm.category}
@@ -823,7 +823,7 @@ export function AdminTab({
                       'Passeios',
                     ] as BudgetCategory[]
                   ).map((c) => (
-                    <option key={c} value={c} className="bg-[#14192D]">
+                    <option key={c} value={c} className="bg-surface">
                       {c}
                     </option>
                   ))}
@@ -856,7 +856,7 @@ export function AdminTab({
               </form>
             )}
             {isAdminAuthenticated && (
-              <p className="text-[11px] text-[#9BA3C2] pt-1">
+              <p className="text-[11px] text-ink-muted pt-1">
                 Itens da categoria &ldquo;Transporte&rdquo; (ex.: Passagem aérea, Metrô, Transfer) aparecem em Transporte &amp; Deslocamentos na aba Custos.
               </p>
             )}
@@ -882,16 +882,16 @@ export function AdminTab({
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                         chk.priority === 'Alta'
                           ? 'bg-[#EC6B6B]/20 text-[#FFD0D0]'
-                          : 'bg-[#E5B869]/20 text-[#F6D794]'
+                          : 'bg-gold/20 text-gold-light'
                       }`}
                     >
                       Prioridade {chk.priority}
                     </span>
-                    <span className="text-xs font-bold text-[#8CA0FF]">{chk.targetDate}</span>
+                    <span className="text-xs font-bold text-brand-light">{chk.targetDate}</span>
                     <span className="text-sm font-bold text-white">{chk.place}</span>
                   </div>
-                  <p className="text-xs text-[#CBD2EC]">{chk.action}</p>
-                  <p className="text-[11px] text-[#9BA3C2]">
+                  <p className="text-xs text-ink-soft">{chk.action}</p>
+                  <p className="text-[11px] text-ink-muted">
                     Canal: {chk.channel} • {chk.notes}
                   </p>
                 </div>
@@ -908,12 +908,12 @@ export function AdminTab({
                       );
                       showToast(`Status de "${chk.place}" atualizado para ${nextStatus}.`);
                     }}
-                    className={`text-xs font-bold px-3 py-2 rounded-xl border shrink-0 bg-[#14192D] ${
+                    className={`text-xs font-bold px-3 py-2 rounded-xl border shrink-0 bg-surface ${
                       chk.status === 'Confirmado' || chk.status === 'Comprado'
                         ? 'border-[#47C5B8]/45 text-[#8AE5DB]'
                         : chk.status === 'Reservado'
-                        ? 'border-[#657EF8]/45 text-[#B8C5FF]'
-                        : 'border-[#E5B869]/45 text-[#F6D794]'
+                        ? 'border-brand/45 text-brand-pale'
+                        : 'border-gold/45 text-gold-light'
                     }`}
                   >
                     <option value="Pendente">Pendente</option>
@@ -927,8 +927,8 @@ export function AdminTab({
                       chk.status === 'Confirmado' || chk.status === 'Comprado'
                         ? 'bg-[#47C5B8]/15 border-[#47C5B8]/40 text-[#8AE5DB]'
                         : chk.status === 'Reservado'
-                        ? 'bg-[#657EF8]/15 border-[#657EF8]/40 text-[#B8C5FF]'
-                        : 'bg-[#E5B869]/15 border-[#E5B869]/40 text-[#F6D794]'
+                        ? 'bg-brand/15 border-brand/40 text-brand-pale'
+                        : 'bg-gold/15 border-gold/40 text-gold-light'
                     }`}
                   >
                     {chk.status}

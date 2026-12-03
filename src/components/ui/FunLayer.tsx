@@ -63,7 +63,7 @@ export function FloatingStickerLayer() {
 
 export function RoadCarStrip({ label }: { label?: string }) {
   return (
-    <div className="relative h-9 overflow-hidden bg-[#10142A] border-t border-[#8596D6]/15">
+    <div className="relative h-9 overflow-hidden bg-canvas border-t border-tint/15">
       {/* Faixa da pista */}
       <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] road-dashes opacity-60" />
       {/* Paradas no caminho */}
@@ -232,14 +232,14 @@ export function MascotCorner({
         <div
           role="status"
           className={`pointer-events-auto relative max-w-[250px] sm:max-w-[290px] rounded-2xl rounded-br-md hoyo-card px-3.5 py-3 shadow-2xl animate-fade-in mb-6 ${
-            showingInviteAlert ? 'border-[#47C5B8]/65' : 'border-[#E5B869]/45'
+            showingInviteAlert ? 'border-[#47C5B8]/65' : 'border-gold/45'
           }`}
         >
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Fechar balão"
-            className="absolute top-1.5 right-1.5 text-[#9BA3C2] hover:text-white p-0.5"
+            className="absolute top-1.5 right-1.5 text-ink-muted hover:text-white p-0.5"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -251,20 +251,20 @@ export function MascotCorner({
                 {mascot.name} • Convite do Grupo
               </p>
               {pendingInvites.length === 1 ? (
-                <p className="text-xs text-[#EEF1FA] mt-1 leading-relaxed">
+                <p className="text-xs text-ink mt-1 leading-relaxed">
                   <strong className="text-[#8AE5DB]">{greeting}</strong>{' '}
                   <strong className="text-white">{pendingInvites[0].createdByName}</strong> te
                   convidou para{' '}
-                  <strong className="text-[#F6D794]">
+                  <strong className="text-gold-light">
                     “{pendingInvites[0].stop.title}”
                   </strong>{' '}
                   ({formatDayShort(pendingInvites[0].stop.dayDate)} •{' '}
                   {pendingInvites[0].stop.timeLabel}). Dá uma olhada!
                 </p>
               ) : (
-                <p className="text-xs text-[#EEF1FA] mt-1 leading-relaxed">
+                <p className="text-xs text-ink mt-1 leading-relaxed">
                   <strong className="text-[#8AE5DB]">{greeting}</strong> Você tem{' '}
-                  <strong className="text-[#F6D794]">
+                  <strong className="text-gold-light">
                     {pendingInvites.length} convites
                   </strong>{' '}
                   pendentes (
@@ -286,7 +286,7 @@ export function MascotCorner({
                 <button
                   type="button"
                   onClick={() => setShowTipsInsteadOfInvite(true)}
-                  className="text-[10px] text-[#9BA3C2] hover:text-white"
+                  className="text-[10px] text-ink-muted hover:text-white"
                 >
                   Ver dicas
                 </button>
@@ -294,10 +294,10 @@ export function MascotCorner({
             </>
           ) : (
             <>
-              <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#E5B869] pr-4">
+              <p className="text-[10px] font-extrabold uppercase tracking-wider text-gold pr-4">
                 {mascot.name} • {mascot.role}
               </p>
-              <p className="text-xs text-[#EEF1FA] mt-1 leading-relaxed">
+              <p className="text-xs text-ink mt-1 leading-relaxed">
                 <strong className="text-[#8AE5DB]">{greeting}</strong>{' '}
                 {tips[tipIndex % tips.length]}
               </p>
@@ -305,14 +305,14 @@ export function MascotCorner({
                 <button
                   type="button"
                   onClick={() => setTipIndex((i) => i + 1)}
-                  className="text-[11px] font-bold text-[#8CA0FF] hover:text-white"
+                  className="text-[11px] font-bold text-brand-light hover:text-white"
                 >
                   Outra dica →
                 </button>
                 <button
                   type="button"
                   onClick={onHide}
-                  className="text-[10px] text-[#8F97B8] hover:text-[#FFB5B5]"
+                  className="text-[10px] text-ink-muted hover:text-[#FFB5B5]"
                 >
                   Esconder mascote
                 </button>
@@ -346,18 +346,18 @@ export function MascotCorner({
           />
         ) : (
           <span className="w-full h-full rounded-full mascot-frame flex items-center justify-center">
-            <span className="w-full h-full rounded-full bg-[#1C223B] flex items-center justify-center">
+            <span className="w-full h-full rounded-full bg-elevated flex items-center justify-center">
               <Fallback className="w-9 h-9" />
             </span>
           </span>
         )}
         {pendingInvites.length > 0 ? (
-          <span className="absolute top-0.5 right-0.5 min-w-[22px] h-[22px] px-1 rounded-full bg-[#EC6B6B] text-white text-[11px] font-black flex items-center justify-center border-2 border-[#0C0F1D] shadow-lg animate-pulse">
+          <span className="absolute top-0.5 right-0.5 min-w-[22px] h-[22px] px-1 rounded-full bg-[#EC6B6B] text-white text-[11px] font-black flex items-center justify-center border-2 border-canvas shadow-lg animate-pulse">
             {pendingInvites.length}
           </span>
         ) : (
           !open && (
-            <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#E5B869] text-[#0C0F1D] text-[11px] font-black flex items-center justify-center border-2 border-[#0C0F1D] animate-twinkle">
+            <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-gold text-canvas text-[11px] font-black flex items-center justify-center border-2 border-canvas animate-twinkle">
               !
             </span>
           )
